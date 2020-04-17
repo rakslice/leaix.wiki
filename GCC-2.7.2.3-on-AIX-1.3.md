@@ -4,3 +4,4 @@ I don't have all the details of the process readily available but I think I have
 - To the GCC and/or binutils source I had to apply patches for AIX 1.x that were around on newsgroups or forums
 - There were some additional minor changes in the vein of less flexible older compiler issues with more modern language use; I can't remember what but I don't think it was rocket science
 - I had to do a certain amount of hacking on the AIX 1.3 includes to get them usable even with GCC's process for converting legacy headers for use with GCC; I had done some of this already when just hacking on stuff with the already on box terrible compiler, so I didn't really thoroughly go through it
+- The already on box terrible compiler was enough to build the libgcc for use with the cross built gcc
