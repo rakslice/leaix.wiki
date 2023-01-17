@@ -73,7 +73,7 @@ echo "Insert blank disk for new kernel boot disk 1 and press enter"
 /usr/sys/bin/fs2fd -o -b goodboot image /dev/fd0
 ```
 
-I feel like there should be some way to customize what the default kernel name choice so I can give the custom one a more meaningful name, but for now I'm just naming it the default `unix.gen`.
+I feel like there should be some way to customize the default kernel filename choice so I can give the custom one a more meaningful name, but for now I'm just naming it the default `unix.gen`.
 
 
 Basically then to do a network install you need:
