@@ -74,3 +74,14 @@ echo "Insert blank disk for new kernel boot disk 1 and press enter"
 ```
 
 I feel like there should be some way to customize what the default kernel name choice so I can give the custom one a more meaningful name, but for now I'm just naming it the default `unix.gen`.
+
+
+Basically then to do a network install you need:
+1. The two boot disks from this process
+2. The regular PTF0024 install disk
+3. The PTF0024 Network Installation Option disk (the `netmagic.U436295` image in the original PTF0024 disk set)
+4. An NFS v2 server with the Base Operating System `opsys` single file version -- you can create this from the BOS floppy disk set by following the directions in the [U436295 release notes](http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html) under "`CREATING INSTALL IMAGES FOR NETWORK INSTALLATION`", but take note you'll need to increase your `ulimit` from the default silly value as that will be hit even when you're creating `backup` output files on NFS.
+
+Any NFS v2 server should suffice; I'm using a Debian 8 box I use for other ancient rather unsafe NFSv2 dinking around, where my export has `(rw,sync,no_subtree_check,no_root_squash)`.
+
+When doing a network install, the first minidisk setup stage of the installation is the same as a PTF0024 disk install, but after booting from HD for the first time you choose "Network Install", insert the netmagic disk, and answer the prompts for network and server details, and then it installs BOS straight from the network.  You still have to follow the normal PTF0024 procedure for starting from the boot disk again in single user mode and applying the patches before you can boot -- and you can't just transfer an update disk with a `restore`/`backup` like you can the product disk sets, and nobody seems to have kept the single file `U436295.img` around, so you'll have to do that with floppies.
