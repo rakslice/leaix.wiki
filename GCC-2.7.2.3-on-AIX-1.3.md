@@ -1,3 +1,5 @@
+(I much later recreated the process for this and scripted doing this with RH5 in a chroot on a modern distro -- see https://github.com/rakslice/aix_ps2_gcc_kit)
+
 I cross built GCC 2.7.2.3 for AIX 1.3 on Red Hat 5 (the one from 1997 with kernel 2.0.32, of the original distro by that name -- not to be confused with RHEL5). This meant first building a cross GCC to run on RH5 and compile for AIX 1.3, and then using it to build a native GCC to both run on and build for AIX 1.3, as well as supporting stuff like binutils.
 
 I don't have all the details of the process readily available but I think I have all of the pieces I transferred between the systems archived so with a certain amount of work I could figure it out. As a summary based on my vague recollections at this point
