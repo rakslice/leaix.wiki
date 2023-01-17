@@ -1,1 +1,5 @@
-Welcome to the leaix wiki!
+Some additional things that may be useful:
+
+[Gist with a change for B2s.i386 to get post-year-2000 times working](https://gist.github.com/rakslice/294512a7449e40b0c79595561968b538)
+
+[[How to create a boot disk with PTF0024]]
