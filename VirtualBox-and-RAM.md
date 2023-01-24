@@ -1,6 +1,6 @@
 In a default config in VirtualBox you get ~3300 pages (13.5 MB).
 
-It appears to want [the interrupt 0x15 ah=0xc7 memory map API](http://www.ctyme.com/intr/rb-1611.htm) that has very little support outside of IBM PS/2 machines, and without it is limited to this configuration.
+It appears to want [the interrupt 0x15 ah=0xc7 memory map API](http://www.ctyme.com/intr/rb-1611.htm) that has very little support outside of IBM PS/2 machines, and without it is limited to <16MB.
 
 It's actually the bootloader that's responsible for doing this check and passing in the results -- as evidenced by the presence of the corresponding struct in the AIX headers with a description of this in the comments.
 
