@@ -1,4 +1,4 @@
-In a default config in VirtualBox you get ~3300 pages (13.5 MB).
+In a default AIX PS/2 config in VirtualBox you get ~3300 pages (13.5 MB).
 
 AIX PS/2 appears to require [the interrupt 0x15 ah=0xc7 memory map API](http://www.ctyme.com/intr/rb-1611.htm), which has very little support outside of IBM PS/2 machines, and without it is limited to <16MB.
 
