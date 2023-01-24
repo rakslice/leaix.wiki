@@ -4,4 +4,4 @@ It appears to want [the interrupt 0x15 ah=0xc7 memory map API](http://www.ctyme.
 
 It's actually the bootloader that's responsible for doing this check and passing in the results -- as evidenced by the presence of the corresponding struct in the AIX headers with a description of this in the comments.
 
-Patching the bootloader to have it give a result for this -- with amounts that also agree with the information available through other APIs -- causes it to make available the full RAM of the VM. But see the instructions in the PTF0024 U436295 release notes for changing the kernel address range to avoid corruption with memory amounts over 80mb.
+Patching the bootloader to not do this and instead give a simulated result for this -- with amounts that also agree with the information available through other APIs -- causes it to make available the full RAM of the VM. But see the instructions in the PTF0024 U436295 release notes for changing the kernel address range to avoid corruption with memory amounts over 80mb.
