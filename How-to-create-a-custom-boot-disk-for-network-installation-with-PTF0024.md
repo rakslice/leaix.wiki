@@ -1,5 +1,5 @@
 There are a couple stock scripts in AIX PS/2 for creating boot disks:
-- `custboot`, which wasn't updated to copy the additional `isadevcfg.info` file needed with PTF0024 so doesn't work with PTF0024-based custom kernels, and
+- `custboot`, which wasn't updated to copy the additional `isadevcfg.info` file needed with ISA machines added in PTF updates to 1.3 so isn't suitable for PTF0024-based custom kernels, and
 - `ezcustom`, which creates a boot disk that can boot a PTF0024-based custom kernel fine, with a bunch of boilerplate to recreate the minidisk layout of the existing system, but has a weird flow that hangs after its own install disk, and either way as far as I can tell doesn't let you access the "`Run system from hard disk`" choice so I can't figure out how you're supposed to go on to the second stage of installation anyway.
 
 So I use the following process to create a custom boot disk with my network driver for use with a network install, which is using the files mostly from the PTF0024 boot disk combined with the custom kernel build with a patchdeck based on the more normal installation boot disk output of `custboot`.
