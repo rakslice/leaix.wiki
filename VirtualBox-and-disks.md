@@ -13,7 +13,7 @@ The driver only supports the earliest single-channel IRQ 14 controller setup, so
 
 So you are somewhat space constrained with 2x 503 MB.
 
-Every once in a while under disk activity, the system will show a message on the console:
+Every once in a while under sustained disk activity, the system will cough up a message on the console:
 ```
 hdintr: null pointer
 ```
