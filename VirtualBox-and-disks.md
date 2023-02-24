@@ -1,3 +1,5 @@
+I generally run with the machine type set to Other Other/Unknown; I'm not sure if that has any bearing on this.
+
 ## IDE
 
 AIX 1.3.0 with updates adds support for regular ISA PC clone hardware (see IX36944 in http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html).
