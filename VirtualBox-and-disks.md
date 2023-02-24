@@ -19,9 +19,11 @@ hdintr: null pointer
 ```
 and freeze the entire system solid until you reboot.
 
-Judging by its name, `hdintr` is the symbol for the hd interrupt handler; I assume this error case represents some kind of race condition where the operations can complete sooner than the driver was designed to expect, and so the driver is just in a bad state at the time the interrupt for the operation it just completed occurs.
+Judging by its name, `hdintr` is the symbol for the hd interrupt handler; I assume this error case represents some kind of race condition where with host-backed virtual disks the operations can complete sooner than the driver was designed to expect, and so the driver is just in a bad state at the time the interrupt for the operation it just completed occurs.
 
-If that's true, in principle you might be able to avoid this by slowing down interrupts on the VirtualBox piix3 IDE controller with
+Disabling host i/o cache on the adapter makes these subjectively less frequent, but they don't go away entirely, and i/o is way slower.
+
+If it's true that this is an interrupt handler race condition, in principle you might be able to avoid this by slowing down interrupts on the VirtualBox piix3 IDE controller with
 ```
 VBoxManage setextradata "your vm name here" "VBoxInternal/Devices/piix3ide/0/Config/IRQDelay" 1
 ```
