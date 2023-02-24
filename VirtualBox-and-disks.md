@@ -37,7 +37,7 @@ Judging by the era this would be the 16-bit bus mastering adapter AHA-154x.
 
 BusLogic adapters including the model emulated by VirtualBox (BT-958D or so) supported an Adaptec AHA-154x compatibility mode as it was a very common lowest common denominator card of the era for rare OSes to have driver support for.
 
-For AIX 1.3 you need more compatibility with the Adaptec adapter than is normally offered by VirtualBox's emulation of it, but there's a VirtualBox `setextradata` setting for that.
+For AIX 1.3 you need more compatibility with the Adaptec adapter than is normally offered by VirtualBox's emulation of the BusLogic adapter, but there's a `setextradata` setting for that.
 
 ```
 VBoxManage setextradata "your vm name here" VBoxInternal/Devices/buslogic/0/Config/AdapterType "AHA-1540B"
