@@ -19,7 +19,7 @@ hdintr: null pointer
 ```
 and freeze the entire system solid until you reboot.
 
-Judging by its name, `hdintr` is the symbol for the hd interrupt handler; I assume this error case represents some kind of race condition where with host-backed virtual disks the operations can complete sooner than the driver was designed to expect, and so the driver is just in a bad state at the time the interrupt for the operation it just completed occurs.
+Judging by the AIX 1.x naming convention, `hdintr` is the symbol for the hd interrupt handler; I assume this error case represents some kind of race condition where with host-backed virtual disks the operations can complete sooner than the driver was designed to expect, and so the driver is just in a bad state at the time the interrupt for the operation it just completed occurs.
 
 Disabling host i/o cache on the adapter makes these subjectively less frequent, but they don't go away entirely, and i/o is way slower.
 
