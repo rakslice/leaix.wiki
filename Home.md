@@ -5,3 +5,5 @@ Some additional things that may be useful:
 [[How to create a custom boot disk for network installation with PTF0024]]
 
 [[VirtualBox and RAM]], or getting more than 16mb in AIX on non-PS/2 machines
+
+[[VirtualBox and disks]]
