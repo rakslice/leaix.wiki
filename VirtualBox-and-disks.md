@@ -49,6 +49,7 @@ VBoxManage setextradata "your vm name here" VBoxInternal/Devices/buslogic/0/Conf
 ```
 
 These parameters are essentially undocumented; your only recourse is to go fish around in the source code: https://www.virtualbox.org/svn/vbox/trunk/src/VBox/Devices/Storage/DevBusLogic.cpp
+and look for the `pfnCFGMQuery`*`Def` calls and see what the output parameter values are used for. 
 
 The upside is that this works with AIX 1.3, with or without accompanying IDE drivers, and gives you the possibility of having more space without even messing with multiple small drives. The downside is that this is even less stable than the IDE driver, with I/O operations hanging without even an error message (though it doesn't hang the whole machine; the process doing the hung I/O op gets stuck in the `D` state forever).
 
