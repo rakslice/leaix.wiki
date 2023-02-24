@@ -41,7 +41,7 @@ Judging by the era this would be the 16-bit bus mastering adapter AHA-154x.
 
 BusLogic adapters including the model emulated by VirtualBox (BT-958D or so) supported an Adaptec AHA-154x compatibility mode as it was a very common lowest common denominator card of the era for rare OSes to have driver support for.
 
-For AIX 1.3 you need more compatibility with the Adaptec adapter than is normally offered by VirtualBox's emulation of the BusLogic adapter, but there's a `setextradata` setting for that.
+For AIX 1.3 you need more compatibility with the Adaptec adapter than is normally offered by VirtualBox's emulation of the BusLogic adapter for it to even detect the card, but there's a `setextradata` setting for that.
 
 ```
 VBoxManage setextradata "your vm name here" VBoxInternal/Devices/buslogic/0/Config/AdapterType "AHA-1540B"
@@ -57,3 +57,8 @@ and look for the `pfnCFGMQuery`*`Def` calls and see what the output parameter va
 
 The upside is that this works with AIX 1.3, with or without accompanying IDE drivers, and gives you the possibility of having more space without even messing with multiple small drives. The downside is that this is even less stable than the IDE driver, with I/O operations hanging without even an error message (though it doesn't hang the whole machine; the process doing the hung I/O op gets stuck in the `D` state forever).
 
+There is an additional wrinkle that after an AIX session where the Adaptec driver was operating, if you restart within the same VM session the Adaptec driver reports
+```
+Board not really there
+```
+and the system attempts to proceed without detecting any SCSI drives.
