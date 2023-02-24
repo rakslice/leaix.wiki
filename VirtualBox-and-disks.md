@@ -1,0 +1,54 @@
+## IDE
+
+AIX 1.3.0 with updates adds support for regular ISA PC clone hardware (see IX36944 in http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html).
+This means working with commodity IDE hard drives of most such machines.
+
+VirtualBox, and other virtualization software with common code heritage in the IDE controller implementation and BIOS, don't have a way to disable LBA and just use > 1024 cylinders like you can in the BIOS in a real PC of a slightly later era (or emulator for same.)
+
+This means that what works in AIX is drives of at most 503mb (ones with at most 1023 cylinders at 16 heads 63 sectors/track.)
+
+The driver only supports the earliest single-channel IRQ 14 controller setup, so this means you can have at most 2 drives.
+
+So you are somewhat space constrained with 2x 503 MB.
+
+Every once in a while under disk activity, the system will show a message on the console:
+```
+hdintr: null pointer
+```
+and freeze the entire system solid until you reboot.
+
+Judging by its name, `hdintr` is the symbol for the hd interrupt handler; I assume this error case represents some kind of race condition where the operations can complete sooner than the driver was designed to expect, and so the driver is just in a bad state at the time the interrupt for the operation it just completed occurs.
+
+If that's true, in principle you might be able to avoid this by slowing down interrupts on the VirtualBox piix3 IDE controller with
+```
+VBoxManage setextradata "your vm name here" "VBoxInternal/Devices/piix3ide/0/Config/IRQDelay" 1
+```
+to avoid the hangs, at the expense of a loss of performance. I haven't tried this.
+See the reference to `IRQDelay` in https://www.virtualbox.org/manual/ch12.html for more info.
+
+
+## SCSI
+
+In the PTF 0024 release notes http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html there is a note:
+
+>IX44814 Support has been added for Adaptec SCSI adapter on ISA bus.
+
+Judging by the era this would be the 16-bit bus mastering adapter AHA-154x.
+
+The real BusLogic adapters including the model emulated by VirtualBox (BT-958D or so) supported an Adaptec AHA-154x compatibility mode as it was a very common lowest common denominator card of the era for rare OSes to have driver support for.
+
+For AIX 1.3 you need more compatibility with the Adaptec adapter than is normally offered by VirtualBox's emulation of it, but there's a VirtualBox `setextradata` setting for that.
+
+```
+VBoxManage setextradata "your vm name here" VBoxInternal/Devices/buslogic/0/Config/AdapterType "AHA-1540B"
+```
+
+There is an additional parameter to enable the IO address range starting at `0x334` on the card, but it looks like this is the default on the first card anyway:
+```
+VBoxManage setextradata "your vm name here" VBoxInternal/Devices/buslogic/0/Config/ISACompat "Alternate"
+```
+
+These parameters are essentially undocumented; your only recourse is to go fish around in the source code: https://www.virtualbox.org/svn/vbox/trunk/src/VBox/Devices/Storage/DevBusLogic.cpp
+
+The upside is that this works with AIX 1.3 and provides more space without even messing with multiple drives. The downside is that this is even less stable than the IDE driver, with I/O operations hanging without even an error message (though it doesn't hang the whole machine; the processes doing the I/O stuck in the `D` state forever).
+
