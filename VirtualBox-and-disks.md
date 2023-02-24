@@ -62,3 +62,5 @@ There is an additional wrinkle that after an AIX session where the Adaptec drive
 Board not really there
 ```
 and the system attempts to proceed without detecting any SCSI drives.
+
+I've found that VirtualBox is not able to boot the resulting drive you get when the boot volume is on SCSI.  As the author of the original AIX 1.3 bochs guide from way back when, using a third party boot loader like BTTR software's `bootmgr` can help, but not always -- for instance that works for me with a single 4gb SCSI drive but not with multiple smaller SCSI drives.
