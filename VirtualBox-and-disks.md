@@ -3,7 +3,7 @@ I generally run with the VirtualBox machine type set to Other Other/Unknown; I'm
 ## IDE
 
 AIX 1.3 with further updates adds support for regular ISA PC clone hardware (see IX36944 in http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html).
-This means working with commodity IDE hard drives of most such machines.
+This means support for commodity IDE hard drives of most such machines.
 
 VirtualBox, and other virtualization software with common code heritage in the IDE controller implementation and BIOS, don't have a way to disable LBA (which you would do in commercial Unix to just use > 1024 cylinders like you can in the BIOS in a real PC of a slightly later era or emulator for same.)
 
