@@ -5,7 +5,7 @@ I generally run with the machine type set to Other Other/Unknown; I'm not sure i
 AIX 1.3.0 with updates adds support for regular ISA PC clone hardware (see IX36944 in http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html).
 This means working with commodity IDE hard drives of most such machines.
 
-VirtualBox, and other virtualization software with common code heritage in the IDE controller implementation and BIOS, don't have a way to disable LBA and just use > 1024 cylinders like you can in the BIOS in a real PC of a slightly later era (or emulator for same.)
+VirtualBox, and other virtualization software with common code heritage in the IDE controller implementation and BIOS, don't have a way to disable LBA (which you would do in commercial Unix to just use > 1024 cylinders like you can in the BIOS in a real PC of a slightly later era or emulator for same.)
 
 This means that what works in AIX is drives of at most 503mb (ones with at most 1023 cylinders at 16 heads 63 sectors/track.)
 
