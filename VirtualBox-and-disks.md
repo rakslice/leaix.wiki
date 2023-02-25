@@ -1,4 +1,4 @@
-I generally run with the VirtualBox machine type set to Other Other/Unknown; I'm not sure if that has any bearing on this.
+I generally run with the VirtualBox for AIX 1.3 with the machine type set to Other Other/Unknown; I'm not sure if that has any bearing on this.
 
 ## IDE
 
