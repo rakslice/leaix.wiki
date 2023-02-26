@@ -44,7 +44,7 @@ $
 Disk creation:
 ```
 echo "Insert original PTF0024 boot disk 1 and press enter"
-read
+read foo
 
 dd if=/dev/fd0 bs=2048 count=1 of=goodboot
 
