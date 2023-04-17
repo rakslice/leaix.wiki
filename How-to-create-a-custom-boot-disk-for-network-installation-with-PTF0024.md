@@ -73,11 +73,14 @@ echo "Insert blank disk for new kernel boot disk 1 and press enter"
 /usr/sys/bin/fs2fd -o -b goodboot image /dev/fd0
 ```
 
-I feel like there should be some way to customize the default floppy disk boot menu's kernel filename choice to give the custom one a meaningful name, but I can't find it, so for now I'm stuck with the menu where the default is `unix.gen` which I'm sticking with also, to be practical and not have to type something in every time.
+I feel like there should be some way to customize the default floppy disk boot menu's kernel filename choice to give the custom one a meaningful name, but I can't find it, so since for now I'm stuck with the menu where the default is `unix.gen` I'm just calling the custom kernel this, to be practical and not have to type something in every time.
+
+
+Run this in a scratch directory with `contents/` to put together the disk contents and then make the boot disks with two blank disks (/ disk images).
 
 
 Basically then to do a network install you need:
-1. The two boot disks creating using the above process
+1. The two boot disks created using the above process
 2. The "install" disk from PTF0024 (create a writable working copy -- this is the root and swap disk for the first stage of the install where the partitioning happens)
 3. The PTF0024 Network Installation Option disk (the `netmagic.U436295` image in the original PTF0024 disk set)
 4. An NFS v2 server with the Base Operating System `opsys` single file version -- you can create this from the BOS floppy disk set by following the directions in the [U436295 release notes](http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html) under "`CREATING INSTALL IMAGES FOR NETWORK INSTALLATION`", but take note you'll need to increase your `ulimit` from the default silly value as that will be hit even when you're creating `backup` output files on NFS.
