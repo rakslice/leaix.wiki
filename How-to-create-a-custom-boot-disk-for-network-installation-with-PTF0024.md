@@ -1,4 +1,4 @@
-There are a couple stock scripts in AIX PS/2 for creating boot disks, that aren't exactly suitable for the reasons noted:
+There are a couple stock scripts in AIX PS/2 for creating boot disks, but these aren't suitable for creating a boot disk equivalent to the original boot disks just with a custom kernel, for the reasons noted:
 - `custboot`, which wasn't updated to copy the additional `isadevcfg.info` file needed with ISA machines added in PTF updates to 1.3 so isn't suitable for PTF0024-based custom kernels, and
 - `ezcustom`, which creates a boot disk that can boot a PTF0024-based custom kernel fine, with a bunch of boilerplate to recreate the minidisk layout of the existing system, but has a weird flow that hangs after its own install disk, and either way as far as I can tell doesn't let you access the "`Run system from hard disk`" choice so I can't figure out how you're supposed to go on to the second stage of installation anyway.
 
