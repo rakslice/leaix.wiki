@@ -1,10 +1,10 @@
-There are a couple stock scripts in AIX PS/2 for creating boot disks:
+There are a couple stock scripts in AIX PS/2 for creating boot disks, that aren't exactly suitable for the reasons noted:
 - `custboot`, which wasn't updated to copy the additional `isadevcfg.info` file needed with ISA machines added in PTF updates to 1.3 so isn't suitable for PTF0024-based custom kernels, and
 - `ezcustom`, which creates a boot disk that can boot a PTF0024-based custom kernel fine, with a bunch of boilerplate to recreate the minidisk layout of the existing system, but has a weird flow that hangs after its own install disk, and either way as far as I can tell doesn't let you access the "`Run system from hard disk`" choice so I can't figure out how you're supposed to go on to the second stage of installation anyway.
 
 So I use the following process to create a custom boot disk with my network driver for use with a network install, which is using the files mostly from the PTF0024 boot disk combined with the custom kernel build with a patchdeck based on the more normal installation boot disk output of `custboot`.
 
-My `patchdeck` file contains:
+Create a text file `patchdeck` file with the contents:
 
 ```
 pipedev:0x20087:4: 2 135 /dev/fm0h
@@ -26,7 +26,7 @@ askboot:1:4:
 bootpause:0:4:
 ```
 
-My `proto` file contains:
+Create a text file `proto` with the contents:
 ```
 goodboot
 2872 16
@@ -41,7 +41,7 @@ d--755 1 0
 $
 ```
 
-Disk creation:
+Create a shell script with the contents:
 ```
 echo "Insert original PTF0024 boot disk 1 and press enter"
 read foo
@@ -73,7 +73,7 @@ echo "Insert blank disk for new kernel boot disk 1 and press enter"
 /usr/sys/bin/fs2fd -o -b goodboot image /dev/fd0
 ```
 
-I feel like there should be some way to customize the default kernel filename choice so I can give the custom one a more meaningful name, but for now I'm stuck with the menu where the default is `unix.gen` so to be practical I'm using this name also.
+I feel like there should be some way to customize the default floppy disk boot menu's kernel filename choice to give the custom one a meaningful name, but I can't find it, so for now I'm stuck with the menu where the default is `unix.gen` which I'm sticking with also, to be practical and not have to type something in every time.
 
 
 Basically then to do a network install you need:
@@ -84,4 +84,4 @@ Basically then to do a network install you need:
 
 Any NFS v2 server should suffice; I'm using a Debian 8 box I use for other ancient rather unsafe NFSv2 dinking around, where my export has `(rw,sync,no_subtree_check,no_root_squash)`. If you're accessing the NFS server via NAT (such as slirp) and the server is going to see random high port numbers trying to access it you'll need to add `insecure`.
 
-When doing a network install, the first minidisk setup stage of the installation is the same as a PTF0024 disk install, but after booting from HD for the first time you choose "Network Install", insert the netmagic disk, and answer the prompts for network and server details, and then it installs BOS straight from the network.  You still have to follow the normal PTF0024 procedure for starting from the boot disk again in single user mode and applying the patches before you can boot -- and you can't just transfer an update disk with a `restore`/`backup` like you can the product disk sets, and nobody seems to have kept the single file `U436295.img` around, so you'll have to do that with floppies.
+When doing a network install, the first minidisk setup stage of the installation is the same as a PTF0024 disk install, but after booting from HD for the first time you choose "Network Install", insert the netmagic disk, and answer the prompts for network and server details, and then it installs BOS straight from the network.  You still have to follow the normal PTF0024 procedure for starting from the boot disk again in single user mode and applying the patches before you can boot.  You can at least manually setup and mount your NFS to do that without more floppy swapping -- you can't just transfer an update disk with a `restore`/`backup` like you can the product disk sets, but <a href="https://ardent-tool.com/AIX_1-3/AIX_PTF0024.html">Ardent Tool's copy of the "AIX 1.3 PTF0024" page</a> actually has live links for the single file image versions `U436295.img` and so on. These downloads there are a little bit corrupted, with all the `\n` (`0a`) replaced by `\r\n` (`0d` `0a`) -- probably having come through an FTP client accidentally set to ASCII mode on some part of their journey there -- but it is at least totally information-preserving; writing a smol python script or similar to convert them back will be left as an exercise to the reader.
