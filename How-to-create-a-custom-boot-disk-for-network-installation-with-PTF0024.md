@@ -1,3 +1,5 @@
+To do a network installation of AIX 1.3 you need a boot disk that has a kernel with the network driver you need; if that's not the stock kernel you need to make your own boot disk.
+
 There are a couple stock scripts in AIX PS/2 for creating boot disks, but these aren't suitable for creating a boot disk equivalent to the original boot disks just with a custom kernel, for the reasons noted:
 - `custboot` makes a disk similar enough to the originals, but wasn't updated for the PTF update changes to 1.3, in particular to handle the additional `isadevcfg.info` file needed for vanilla ISA machines, so isn't suitable for PTF0024-based custom kernels, and
 - `ezcustom`, which creates a boot disk that can boot a PTF0024-based custom kernel fine, but adds a bunch of boilerplate to automatically recreate the minidisk layout of an existing system, and has a weird flow that hangs after its own install disk; either way as far as I can tell you get stuck in a loop because there's no way to access a "`Run system from hard disk`" choice so I'm not sure what use the disks created by this are supposed to be for anything at all.
