@@ -1,0 +1,31 @@
+The [network installation support added in PTF0024](https://www.sun1.sunhelp.org/other-non-sun/old-UNIX-etc/AIX%201.3%20for%20PS2/AIX%201.3%20Docs/AIX_PTF0024_U436295.html#SPE-U400005) is not netbooting, just 4-floppy set that lets you boot an installer with nfs support and use it to install to a local hard drive.
+
+On the plus side this means you can configure TCP actually interactively and there's no esoteric network stuff needed other than nfs<4.
+
+But what would it take to get from here to actually booting off the network?
+
+For background:
+
+The basic choices of the floppies version of the boot menu are:
+- Boot from Diskette/Boot from Hard Disk - what fs the kernel will be loaded from, the boot floppies or the hd
+- Run system from hard disk yes/no - whether to use a root fs on the hd or a root floppy (e.g. install floppy or maintenance floppy)
+- single user / multi user - which is to either prompt during the kernel startup whether to start in single user, where you have to further say y for single user, or to just not prompt and boot straight into multi (if other criteria like the disk checks pass)
+
+The basic outline of the aix install phases no matter what the install source is:
+1) boot from the boot floppies with "run system on hard disk" no, which prompts for a root disk, and you put in the install disk. here you choose a layout for the the minidisks and it partitions and sets up a minimal root filesystem on the hd with stuff copied from the install floppy root
+2) boot from the boot floppies with "run system on hard disk" yes, which boots using the minimal root file system on the hd and prompts you for another source to install the base os from, and sets up the base os including a stock kernel and bootloader
+3) (for ptf0024 update) boot from the floppies again as we don't have a compatible kernel and loader yet, with "run system on hard disk" yes and leave single user mode, and answer y. run `updatep -ac` and install the U436295 update (the part of ptf0024 that covers the loader and kernel)
+4) at this point I apply the y2k patch, which can be done the same boot as the applying the U436295 update if applicable, which means I halt and power off afterwards if it's a vm so the time gets reset from the host
+5) boot from the hd, and there's some first time setup that does an additional reboot
+6) install other disk sets
+
+The 4 floppies for a network install are:
+- The 2 boot floppies, which contain the kernel and other standalone tools -- which have a filesystem that is mostly on the first disk and with just the kernel (`unix`) continuing onto the second disk
+- The install disk which contains the root filesystem (i.e. a root disk) to use during the first part of the install (minidisk creation)
+- The netmagic disk used in the second part of the install (base os installation) when doing a network install, which is just another floppy with a filesystem with more files needed for setting up tcp and mounting the nfs mount
+
+The infrastructure of the floppy-based boot is:
+- The x86 real mode boot sector/pre-filesystem code on the first boot floppy
+- The text mode menu and bootloader, which is real mode code from the raw binary file `boot` on the boot disks' filesystem; when booting this loads the requested kernel from the fs, prompting to switch floppies as needed, and then prompts you to put in the root disk but doesn't read it yet (so notably there is no sanity check you still have boot disk in) and switches to protected mode and launches the kernel.  i.e. everything in regular vga text mode, with white text, is this
+- The kernel `unix.gen` on the boot floppies which has the pipedev/rootdev/swapdev pointed at the floppy dev, so that when it gets jumped to with a rootdisk floppy already inserted everything is ready to work. If you choose to "run system on hard disk" the menu system overrides those settings back to the normal slices for them on the hd. The part of the install that happens in the kernel is the green text part.
+- The install root floppy has the regular binary `/etc/maint`, which is responsible for all the parts of the installation up to the base os that happen with the kernel running; this is launched with `/etc/maint -c` in the root floppy's `/generic/inittab` which then all get copied onto the minimal root from here for the second phase. Normally `/etc/maint -c` is the second phase part starting with choosing an installation source, and `/etc/maint` with no param is the first phase where you set up minidisks, but there is an internal check in `/etc/maint` that overrides the effect of `-c` if the root disk is a floppy
