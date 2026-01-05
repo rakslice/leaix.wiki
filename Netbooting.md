@@ -7,7 +7,7 @@ But what would it take to get from here to actually booting off the network?
 For background:
 
 The basic choices of the floppies version of the boot menu are:
-- Boot from Diskette/Boot from Hard Disk - what fs the kernel will be loaded from, the boot floppies or the hd
+- Boot from Diskette/Boot from Hard Disk - what disk's fs the kernel will be loaded from, the boot floppies or the hd
 - Run system from hard disk yes/no - whether to use a root fs on the hd or a root floppy (e.g. install floppy or maintenance floppy)
 - single user / multi user - which is to either prompt during the kernel startup whether to start in single user, where you have to further say y for single user, or to just not prompt and boot straight into multi (if other criteria like the disk checks pass)
 
