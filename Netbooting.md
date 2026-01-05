@@ -1,4 +1,4 @@
-The [network installation support added in PTF0024](https://www.sun1.sunhelp.org/other-non-sun/old-UNIX-etc/AIX%201.3%20for%20PS2/AIX%201.3%20Docs/AIX_PTF0024_U436295.html#SPE-U400005) is not netbooting, just a 4-floppy based install that loads the rest of base and software disk set content from nfs, to install to a local hard drive.
+The [network installation support added in PTF0024](https://www.sun1.sunhelp.org/other-non-sun/old-UNIX-etc/AIX%201.3%20for%20PS2/AIX%201.3%20Docs/AIX_PTF0024_U436295.html#SPE-U400005) is not netbooting, it's just a 4-floppy based install that loads the rest of base and software disk set content from nfs, to install to a local hard drive.
 
 On the plus side this means you can configure TCP actually interactively and there's no esoteric network servers needed other than an nfs<4 server. On the minus side the idea of a diskless workstation remains elusive.
 
@@ -39,3 +39,15 @@ How can we improvise a better netboot without trying to solve having an actual d
 - If we can use a ramdisk rootfs we can avoid the need for a separate floppy root disk -- on a vm just another inconvenient disk swap; on a real system a floppy root is very slow, but also kernel floppy access requires a real legacy floppy drive and all the other floppy access uses int13 which will work with various sorts of bios emulated floppies like usb floppies, potentially other usb disk devices, and presumably el torito floppy emulation with an image on cd-rom, and syslinux' memdisk which can be netbooted as pxelinux
 - With a ramdisk we can potentially make the rootfs arbitrarily larger than a single floppy, potentially combining the root and netboot disks, getting rid of the third disk swap
 
+```
+Actual things we need for this:
+x ramdisk driver
+x ability to use a built in ramdisk image
+x patchdeck settings to use the root device from ramdisk for the install disk
+x packer working on kernel
+x script change to work around stage 1 vs stage 2 /etc/maint runs when root is not on a floppy
+. patch to bootdisks' fs' `/boot` bootloader to skip the root disk prompt screen
+. working out whatever is required for a rootdisk for regular use that mounts the rest of the system over nfs
+```
+
+- I don't think /dev on nfs works, at least mknod does work across my current linux server nfs mount
