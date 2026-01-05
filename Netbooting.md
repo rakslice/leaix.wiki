@@ -32,9 +32,10 @@ The infrastructure of the floppy-based boot is:
 
 I don't know what there is in the way of actual diskless workstation support (that is to say, automatic configuration of tcp and automatic mounting of an nfs root) in the kernel -- the bulk of the pieces can be there, like the enabled tcp stack and nfs support , it's just a matter of whether anything there can configure them.  This tcp stack is very bsd like and potentially an off the shelf commercial source offering for sysv, and the nfs support is probably source straight from sun
 
-How can we improvise a better netboot without trying to solve having an actual diskless boot and just improving the phases of the existing floppy install?
-- We can get a packer working on the kernel to vastly reduce its size
+How can we improvise a better netboot without trying to solve having an actual diskless boot and just improving/adapting these existing phases?
+- We can get a packer working on the already-prepared kernel to vastly reduce its size (by compression, and also by dumping sections only necessary for prep and debugging)
 - Along with that we can take off the other standalone utils which aren't needed for kernel booting
-- This gets rid of the boot floppy swap
-- If we can use a ramdisk rootfs we can avoid the need for a separate floppy root disk -- on a vm just another inconvenient disk swap; on a real system a floppy root is very slow, but also kernel floppy access requires a real floppy drive and all the other floppy access uses int13 which will work with various sorts of bios emulated floppies like usb floppies, potentially other usb disk devices, and presumably el torito floppy emulation with an image on cd-rom
+- If we make the boot floppies filesystem small enough this way it gets rid of the boot floppy swap
+- If we can use a ramdisk rootfs we can avoid the need for a separate floppy root disk -- on a vm just another inconvenient disk swap; on a real system a floppy root is very slow, but also kernel floppy access requires a real floppy drive and all the other floppy access uses int13 which will work with various sorts of bios emulated floppies like usb floppies, potentially other usb disk devices, and presumably el torito floppy emulation with an image on cd-rom, and syslinux' memdisk which can be netbooted as pxelinux
+- With a ramdisk we can potentially make the rootfs arbitrarily larger than a single floppy, potentially combining the root and netboot disks, getting rid of the third disk swap
 
