@@ -1,6 +1,6 @@
 The [network installation support added in PTF0024](https://www.sun1.sunhelp.org/other-non-sun/old-UNIX-etc/AIX%201.3%20for%20PS2/AIX%201.3%20Docs/AIX_PTF0024_U436295.html#SPE-U400005) is not netbooting, just a 4-floppy based install that loads the rest of base and software disk set content from nfs, to install to a local hard drive.
 
-On the plus side this means you can configure TCP actually interactively and there's no esoteric network stuff needed other than nfs<4. On the minus side the idea of a diskless workstation remains elusive.
+On the plus side this means you can configure TCP actually interactively and there's no esoteric network servers needed other than an nfs<4 server. On the minus side the idea of a diskless workstation remains elusive.
 
 But what would it take to get from here to actually booting off the network?
 
