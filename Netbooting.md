@@ -1,6 +1,6 @@
-The [network installation support added in PTF0024](https://www.sun1.sunhelp.org/other-non-sun/old-UNIX-etc/AIX%201.3%20for%20PS2/AIX%201.3%20Docs/AIX_PTF0024_U436295.html#SPE-U400005) is not netbooting, just 4-floppy set that lets you boot an installer with nfs support and use it to install to a local hard drive.
+The [network installation support added in PTF0024](https://www.sun1.sunhelp.org/other-non-sun/old-UNIX-etc/AIX%201.3%20for%20PS2/AIX%201.3%20Docs/AIX_PTF0024_U436295.html#SPE-U400005) is not netbooting, just a 4-floppy based install that loads the rest of base and software disk set content from nfs, to install to a local hard drive.
 
-On the plus side this means you can configure TCP actually interactively and there's no esoteric network stuff needed other than nfs<4.
+On the plus side this means you can configure TCP actually interactively and there's no esoteric network stuff needed other than nfs<4. On the minus side the idea of a diskless workstation remains elusive.
 
 But what would it take to get from here to actually booting off the network?
 
@@ -25,7 +25,16 @@ The 4 floppies for a network install are:
 - The netmagic disk used in the second part of the install (base os installation) when doing a network install, which is just another floppy with a filesystem with more files needed for setting up tcp and mounting the nfs mount
 
 The infrastructure of the floppy-based boot is:
-- The x86 real mode boot sector/pre-filesystem code on the first boot floppy
-- The text mode menu and bootloader, which is real mode code from the raw binary file `boot` on the boot disks' filesystem; when booting this loads the requested kernel from the fs, prompting to switch floppies as needed, and then prompts you to put in the root disk but doesn't read it yet (so notably there is no sanity check you still have boot disk in) and switches to protected mode and launches the kernel.  i.e. everything in regular vga text mode, with white text, is this
+- The x86 real mode boot sector/pre-filesystem code on the first boot floppy, uses bios int13h disk access
+- The text mode menu and bootloader, which is real mode code that comes from from the raw binary file `boot` on the boot disks' filesystem; when booting this loads the requested kernel from the fs, prompting to switch floppies as needed, and then prompts you to put in the root disk but doesn't read it yet (so notably there is no sanity check you still have boot disk in) and switches to protected mode and launches the kernel.  i.e. everything in regular vga text mode, with white text, is this. uses bios int13h disk access 
 - The kernel `unix.gen` on the boot floppies which has the pipedev/rootdev/swapdev pointed at the floppy dev, so that when it gets jumped to with a rootdisk floppy already inserted everything is ready to work. If you choose to "run system on hard disk" the menu system overrides those settings back to the normal slices for them on the hd. The part of the install that happens in the kernel is the green text part.
-- The install root floppy has the regular binary `/etc/maint`, which is responsible for all the parts of the installation up to the base os that happen with the kernel running; this is launched with `/etc/maint -c` in the root floppy's `/generic/inittab` which then all get copied onto the minimal root from here for the second phase. Normally `/etc/maint -c` is the second phase part starting with choosing an installation source, and `/etc/maint` with no param is the first phase where you set up minidisks, but there is an internal check in `/etc/maint` that overrides the effect of `-c` if the root disk is a floppy
+- The install root floppy has the regular binary `/etc/maint`, which is responsible for all the parts of the installation up to the base os that happen with the kernel running; this is launched with `/etc/maint -c` in the root floppy's `/generic/inittab` which then all get copied onto the minimal root from here for the second phase. Normally `/etc/maint -c` is the second phase part starting with choosing an installation source, and `/etc/maint` with no param is the first phase where you set up minidisks that we want on the install floppy, but there is an internal check in `/etc/maint` that overrides the effect of `-c` if the root disk is a floppy and then having the one with `-c` there get copied to the minimal root does the right thing on the second phase
+
+I don't know what there is in the way of actual diskless workstation support (that is to say, automatic configuration of tcp and automatic mounting of an nfs root) in the kernel -- the bulk of the pieces can be there, like the enabled tcp stack and nfs support , it's just a matter of whether anything there can configure them.  This tcp stack is very bsd like and potentially an off the shelf commercial source offering for sysv, and the nfs support is probably source straight from sun
+
+How can we improvise a better netboot without trying to solve having an actual diskless boot and just improving the phases of the existing floppy install?
+- We can get a packer working on the kernel to vastly reduce its size
+- Along with that we can take off the other standalone utils which aren't needed for kernel booting
+- This gets rid of the boot floppy swap
+- If we can use a ramdisk rootfs we can avoid the need for a separate floppy root disk -- on a vm just another inconvenient disk swap; on a real system a floppy root is very slow, but also kernel floppy access requires a real floppy drive and all the other floppy access uses int13 which will work with various sorts of bios emulated floppies like usb floppies, potentially other usb disk devices, and presumably el torito floppy emulation with an image on cd-rom
+
