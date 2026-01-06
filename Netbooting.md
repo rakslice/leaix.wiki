@@ -51,7 +51,7 @@ x packer working on kernel
 Just for diskless installation:
 ```
 x script change to work around stage 1 vs stage 2 /etc/maint runs when root is not on a floppy
-. patch to bootdisks' fs' `/boot` bootloader to skip the root disk prompt screen
+. patch to bootdisks' fs' `/boot` bootloader to skip enabling the root disk prompt screen for the "Run system from hard disk" "no" case
 . whatever is necessary to automatically pick the network install option
 . whatever is necessary to get the network install to not prompt for or mount an additional netmagic floppy fs
 . whatever is necessary to get the network install option to work with tools in the root fs rather than mounted somewhere
