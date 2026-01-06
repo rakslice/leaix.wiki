@@ -43,7 +43,7 @@ How can we improvise a better netboot without trying to solve having an actual n
 Actual things we need for this:
 x ramdisk driver
 x ability to use a built in ramdisk image
-x patchdeck settings to use the root device from ramdisk for the install disk
+x patchdeck settings to use the root device from ramdisk (e.g. we can test with the install disk)
 x packer working on kernel
 x script change to work around stage 1 vs stage 2 /etc/maint runs when root is not on a floppy
 . patch to bootdisks' fs' `/boot` bootloader to skip the root disk prompt screen
