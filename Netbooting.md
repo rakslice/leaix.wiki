@@ -16,7 +16,7 @@ The basic choices of the floppies version of the boot menu are:
 The basic outline of the aix install phases no matter what the install source is:
 1) boot from the boot floppies with "run system on hard disk" no, which prompts for a root disk, and you put in the install disk. here you choose a layout for the the minidisks and it partitions and sets up a minimal root filesystem on the hd with stuff copied from the install floppy root
 2) boot from the boot floppies with "run system on hard disk" yes, which boots using the minimal root file system on the hd and prompts you for another source to install the base os from, and sets up the base os including a stock kernel and bootloader
-3) (for ptf0024 update) boot from the floppies again as we don't have a compatible kernel and loader yet, with "run system on hard disk" yes and leave single user mode, and answer y. run `updatep -ac` and install the U436295 update (the part of ptf0024 that covers the loader and kernel)
+3) (for ptf0024 update) boot from the floppies again as we don't have a compatible kernel and loader yet, with "run system on hard disk" yes and leave it on single user mode, and answer y. run `updatep -ac` and install the U436295 update (the part of ptf0024 that covers the loader and kernel)
 4) at this point I apply the y2k patch, which can be done the same boot as the applying the U436295 update if applicable, which means I halt and power off afterwards if it's a vm so the time gets reset from the host
 5) boot from the hd, and there's some first time setup that does an additional reboot
 6) install other disk sets
