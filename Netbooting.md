@@ -70,3 +70,12 @@ General notes on the situation
   - aix will let you just mount overtop of a mount point that is not empty, which should take care of most things where we need a minimal version present before the nfs mount
   - some things may have to always operate from the ramdisk -- I don't think /dev on nfs works, at least mknod does work across my current linux server nfs mount; we may have to have some script infrastructure to save dev changes from the stock off somewhere and recreate them at boot
 - There is some logic in the `/boot` vga menu and bootloader specifically to support install disks made with `ezcustom`, which for instance enables workflows you otherwise don't get like having the first phase boot and set up the minidisks without user intervention; I should experiment with this and see if that's a better starting point for this
+
+The ps/2 famously introduced 2.88mb disks, but
+1) The boot loader is hardcoded to expect 18 sectors/track disks
+
+Many of the 32-bit microchannel ps/2s that would have been the original targets of this only came with 1.44mb drives, so maybe it was seen as pointless to ship a 2.88mb version
+
+2) When you put a 2.88mb disk image in virtualbox or pcem (with bios disk type configured) and try to access it in aix via the corresponding dev (e.g. /dev/fd0e) it behaves like there's no disk in the drive
+- The ps/2 2.88mb be incompatible with whatever the later era pc fdcs that work with 2.88mb drives
+- Alternately maybe they never try to enable it if your machine type indicates at
