@@ -47,17 +47,18 @@ x ramdisk driver
 x ability for the ramdisk driver to use a built in image
 x patchdeck settings to use the root device from ramdisk)
 x packer working on kernel
+. patch to bootdisks' fs' `/boot` bootloader to skip enabling the root disk prompt screen for the "Run system from hard disk" "no" case
 ```
 Just for diskless installation:
 ```
 x script change to work around stage 1 vs stage 2 /etc/maint runs when root is not on a floppy
-. patch to bootdisks' fs' `/boot` bootloader to skip enabling the root disk prompt screen for the "Run system from hard disk" "no" case
 . whatever is necessary to automatically pick the network install option
 . whatever is necessary to get the network install to not prompt for or mount an additional netmagic floppy fs
 . whatever is necessary to get the network install option to work with tools in the root fs rather than mounted somewhere
 ```
 Just for ramdisk + nfs:
 ```
+. figure out how to skip the initial menu choices
 . working out whatever is required for a rootdisk for regular use that mounts the rest of the system over nfs
 ```
 
@@ -66,3 +67,4 @@ General notes on the situation
 - If we have a diskless system with a ramdisk root and most of the stuff is mounted over nfs
   - aix will let you just mount overtop of a mount point that is not empty, which should take care of most things where we need a minimal version present before the nfs mount
   - some things may have to always operate from the ramdisk -- I don't think /dev on nfs works, at least mknod does work across my current linux server nfs mount; we may have to have some script infrastructure to save dev changes from the stock off somewhere and recreate them at boot
+- There is some logic in `/boot` specifically for ezcustom, which for instance enables workflows you otherwise don't get like having the first phase boot and set up the minidisks without user intervention; I should experiment with this and see if that's a better starting point for this
