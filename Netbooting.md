@@ -40,13 +40,18 @@ How can we improvise a better netboot without trying to solve having an actual n
 - With a ramdisk we can potentially make the rootfs arbitrarily larger than a single floppy, potentially combining the root and netboot disks, getting rid of the third disk swap
 
 ```
-Actual things we need for this:
+Actual things we need for both a full running system from ramdisk + nfs and a diskless installation:
 x ramdisk driver
-x ability to use a built in ramdisk image
-x patchdeck settings to use the root device from ramdisk (e.g. we can test with the install disk)
+x ability for the ramdisk driver to use a built in image
+x patchdeck settings to use the root device from ramdisk)
 x packer working on kernel
+Just for diskless installation:
 x script change to work around stage 1 vs stage 2 /etc/maint runs when root is not on a floppy
 . patch to bootdisks' fs' `/boot` bootloader to skip the root disk prompt screen
+. whatever is necessary to automatically pick the network install option
+. whatever is necessary to get the network install to not prompt for or mount an additional netmagic floppy fs
+. whatever is necessary to get the network install option to work with tools in the root fs rather than mounted somewhere
+Just for ramdisk + nfs:
 . working out whatever is required for a rootdisk for regular use that mounts the rest of the system over nfs
 ```
 
