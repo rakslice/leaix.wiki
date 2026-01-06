@@ -32,7 +32,7 @@ The infrastructure of the floppy-based boot is:
 
 I don't know what there is in the way of actual diskless workstation support (that is to say, automatic configuration of tcp and automatic mounting of an nfs root) in the kernel -- the bulk of the pieces can be there, like the enabled tcp stack and nfs support , it's just a matter of whether anything there can configure them.  This tcp stack is very bsd like and potentially an off the shelf commercial source offering for sysv, and the nfs support is probably source straight from sun
 
-How can we improvise a better netboot without trying to solve having an actual diskless boot and just improving/adapting these existing phases?
+How can we improvise a better netboot without trying to solve having an actual nfs root and just improving/adapting these existing phases?
 - We can get a packer working on the already-prepared kernel to vastly reduce its size (by compression, and also by dumping sections only necessary for prep and debugging)
 - Along with that we can take off the other standalone utils which aren't needed for kernel booting
 - If we make the boot floppies filesystem small enough this way it gets rid of the boot floppy swap
