@@ -4,7 +4,7 @@ On the plus side this means you can configure TCP actually interactively and the
 
 But what would it take to get from here to actually booting off the network?
 
-##For background:
+## For background:
 
 For the basic possibility of building boot floppies that work like the originals but with a rebuilt kernel see [[How to create a custom boot disk for network installation with PTF0024]]
 
