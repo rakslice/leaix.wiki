@@ -43,7 +43,7 @@ How can we improvise a better netboot without trying to solve having an actual n
 
 So, some to-do lists.
 
-Actual things we need for both a full running system from ramdisk + nfs and a diskless installation:
+Actual things we need that apply to both a full running system from ramdisk + nfs and a diskless installation:
 ```
 x ramdisk driver
 x ability for the ramdisk driver to use a built in image
