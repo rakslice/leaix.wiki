@@ -6,6 +6,8 @@ But what would it take to get from here to actually booting off the network?
 
 For background:
 
+For the basic possibility of building otherwise identical boot floppies with a rebuilt kernel see [How to create a custom boot disk for network installation with PTF0024]
+
 The basic choices of the floppies version of the boot menu are:
 - Boot from Diskette/Boot from Hard Disk - what disk's fs the kernel will be loaded from, the boot floppies or the hd
 - Run system from hard disk yes/no - whether to use a root fs on the hd or a root floppy (e.g. install floppy or maintenance floppy)
