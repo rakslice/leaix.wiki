@@ -4,7 +4,7 @@ On the plus side this means you can configure TCP actually interactively and the
 
 But what would it take to get from here to actually booting off the network?
 
-For background:
+##For background:
 
 For the basic possibility of building boot floppies that work like the originals but with a rebuilt kernel see [[How to create a custom boot disk for network installation with PTF0024]]
 
@@ -34,6 +34,8 @@ The infrastructure of the floppy-based boot is:
 
 I don't know what there is in the way of actual diskless workstation support (that is to say, automatic configuration of tcp and automatic mounting of an nfs root) in the kernel -- the bulk of the pieces can be there, like the enabled tcp stack and nfs support , it's just a matter of whether anything there can configure them.  This tcp stack is very bsd like and potentially an off the shelf commercial source offering for sysv, and the nfs support is probably source straight from sun
 
+## To the order of the day
+
 How can we improvise a better netboot without trying to solve having an actual nfs root and just improving/adapting these existing phases?
 - We can get a packer working on the already-prepared kernel to vastly reduce its size (by compression, and also by dumping sections only necessary for prep and debugging)
 - Along with that we can take off the other standalone utils which aren't needed for kernel booting
@@ -41,7 +43,7 @@ How can we improvise a better netboot without trying to solve having an actual n
 - If we can use a ramdisk rootfs we can avoid the need for a separate floppy root disk -- on a vm just another inconvenient disk swap; on a real system a floppy root is very slow, but also kernel floppy access requires a real legacy floppy drive and all the other floppy access uses int13 which will work with various sorts of bios emulated floppies like usb floppies, potentially other usb disk devices, and presumably el torito floppy emulation with an image on cd-rom, and syslinux' memdisk which can be netbooted as pxelinux
 - With a ramdisk we can potentially make the rootfs arbitrarily larger than a single floppy, potentially combining the root and netboot disks, getting rid of the third disk swap
 
-So, some to-do lists.
+## So, some to-do lists.
 
 Actual things we need that apply to both a full running system from ramdisk + nfs and a diskless installation:
 ```
@@ -70,6 +72,8 @@ General notes on the situation
   - aix will let you just mount overtop of a mount point that is not empty, which should take care of most things where we need a minimal version present before the nfs mount
   - some things may have to always operate from the ramdisk -- I don't think /dev on nfs works, at least mknod does work across my current linux server nfs mount; we may have to have some script infrastructure to save dev changes from the stock off somewhere and recreate them at boot
 - There is some logic in the `/boot` vga menu and bootloader specifically to support install disks made with `ezcustom`, which for instance enables workflows you otherwise don't get like having the first phase boot and set up the minidisks without user intervention; I should experiment with this and see if that's a better starting point for this
+
+## what about bigger floppy images?
 
 The ps/2 famously introduced 2.88mb disks, but
 1) The boot loader is hardcoded to expect 18 sectors/track disks
