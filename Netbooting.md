@@ -39,19 +39,25 @@ How can we improvise a better netboot without trying to solve having an actual n
 - If we can use a ramdisk rootfs we can avoid the need for a separate floppy root disk -- on a vm just another inconvenient disk swap; on a real system a floppy root is very slow, but also kernel floppy access requires a real legacy floppy drive and all the other floppy access uses int13 which will work with various sorts of bios emulated floppies like usb floppies, potentially other usb disk devices, and presumably el torito floppy emulation with an image on cd-rom, and syslinux' memdisk which can be netbooted as pxelinux
 - With a ramdisk we can potentially make the rootfs arbitrarily larger than a single floppy, potentially combining the root and netboot disks, getting rid of the third disk swap
 
-```
+So, some to-do lists.
+
 Actual things we need for both a full running system from ramdisk + nfs and a diskless installation:
+```
 x ramdisk driver
 x ability for the ramdisk driver to use a built in image
 x patchdeck settings to use the root device from ramdisk)
 x packer working on kernel
+```
 Just for diskless installation:
+```
 x script change to work around stage 1 vs stage 2 /etc/maint runs when root is not on a floppy
 . patch to bootdisks' fs' `/boot` bootloader to skip the root disk prompt screen
 . whatever is necessary to automatically pick the network install option
 . whatever is necessary to get the network install to not prompt for or mount an additional netmagic floppy fs
 . whatever is necessary to get the network install option to work with tools in the root fs rather than mounted somewhere
+```
 Just for ramdisk + nfs:
+```
 . working out whatever is required for a rootdisk for regular use that mounts the rest of the system over nfs
 ```
 
