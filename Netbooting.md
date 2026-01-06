@@ -66,7 +66,8 @@ Just for ramdisk + nfs:
 . working out whatever is required for a rootdisk for regular use that mounts the rest of the system over nfs
 ```
 
-General notes on the situation
+## General notes on the situation
+
 - There are a lot of files in the root directory that will need to fit on the ramdisk
 - If we have a diskless system with a ramdisk root and most of the stuff is mounted over nfs
   - aix will let you just mount overtop of a mount point that is not empty, which should take care of most things where we need a minimal version present before the nfs mount
