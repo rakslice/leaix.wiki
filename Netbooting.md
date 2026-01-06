@@ -50,4 +50,8 @@ x script change to work around stage 1 vs stage 2 /etc/maint runs when root is n
 . working out whatever is required for a rootdisk for regular use that mounts the rest of the system over nfs
 ```
 
-- I don't think /dev on nfs works, at least mknod does work across my current linux server nfs mount
+General notes on the situation
+- There are a lot of files in the root directory that will need to fit on the ramdisk
+- If we have a diskless system with a ramdisk root and most of the stuff is mounted over nfs
+** aix will let you just mount overtop of a mount point that is not empty, which should take care of most things where we need a minimal version present before the nfs mount
+** some things may have to always operate from the ramdisk -- I don't think /dev on nfs works, at least mknod does work across my current linux server nfs mount; we may have to have some script infrastructure to save dev changes from the stock off somewhere and recreate them at boot
