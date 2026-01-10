@@ -79,7 +79,7 @@ Just for ramdisk + nfs:
 The ps/2 famously introduced 2.88mb disks, but
 1) The boot loader is hardcoded to expect 18 sectors/track disks
 
-- Many of the 32-bit microchannel ps/2s that would have been the original targets of this only came with 1.44mb drives, so maybe it was seen as pointless to ship a 2.88mb version
+- Many of the 32-bit microchannel ps/2s that would have been the original targets of this only came with 1.44mb drives, so maybe it was seen as pointless to ship a 2.88mb version for a niche thing that would need a 1.44mb version anyway
 
 2) When you put a 2.88mb disk image in virtualbox or pcem (with bios disk type configured) and try to access it in aix via the corresponding dev (e.g. /dev/fd0e) it behaves like there's no disk in the drive
 - The ps/2 2.88mb be incompatible with whatever the later era pc fdcs that work with 2.88mb drives
