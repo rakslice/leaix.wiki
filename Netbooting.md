@@ -78,7 +78,7 @@ Just for ramdisk + nfs:
 ## what about bigger floppy images?
 
 The ps/2 famously introduced 2.88mb disks, but
-1) The boot loader is hardcoded to expect 18 sectors/track disks
+1) The floppy boot loader is hardcoded to expect 18 sectors/track disks
 
 - Many of the 32-bit microchannel ps/2s that would have been the original targets of this only came with 1.44mb drives, so maybe it was seen as pointless to ship a 2.88mb version for a niche thing that would need a 1.44mb version anyway
 
