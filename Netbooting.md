@@ -52,6 +52,7 @@ x ability for the ramdisk driver to use a built in image
 x patchdeck settings to use the root device from ramdisk)
 x packer working on kernel
 . patch to bootdisks' fs' `/boot` bootloader to skip enabling the root disk prompt screen for the "Run system from hard disk" "no" case
+x a way to actually build a working rootdisk on a fresh larger fs [technically yes, but further investigation is required]
 ```
 Just for diskless installation:
 ```
@@ -86,3 +87,14 @@ The ps/2 famously introduced 2.88mb disks, but
 - Alternately maybe they never try to enable it if your machine type doesn't indicate PS/2
 
 But basically all i would be interested in at this point is support in the bootloader, so maybe i should just try to patch it and get it working with a manually created 2.88mb image
+
+## Building a rootdisk
+
+One thing needed to put more stuff on the rootdisk is to have a larger rootdisk; to do this i have to actually construct a rootdisk on a new filesystem from mkfs, not just modify the existing 1.44mb rootdisk
+
+```
+x I tried to just shell script the preparation of identical disk contents, but this doesn't work -- I get errors about missing the console devices (/dev/systty etc.) These messages come from /etc/maint, so init is at least able to use the filesystem that much.
+x I took a backup of the rootdisk with the default options (restore -t indicates it's an "inode backup") and restoring it to a larger disk creates a working disk
+. maybe something else like stock tar or some other tar from source
+. maybe linstall can just build one in place
+```
