@@ -92,8 +92,10 @@ But basically all i would be interested in at this point is support in the bootl
 
 One thing needed to put more stuff on the rootdisk is to have a larger rootdisk; to do this i have to actually construct a rootdisk on a new filesystem from mkfs, not just modify the existing 1.44mb rootdisk
 
+I tried to just shell script the preparation of identical disk contents, but this doesn't work -- I get errors about missing the console devices (`/dev/systty`, `/dev/syscon`, `/dev/console`, etc.) These messages come from `/etc/maint`, so the kernel is at least able to launch `init` which reads its config and runs `maint` -- the filesystem works at least that much.  But these are very possibly the first /devices/ it tries to use.
+
 ```
-x I tried to just shell script the preparation of identical disk contents, but this doesn't work -- I get errors about missing the console devices (/dev/systty etc.) These messages come from /etc/maint, so init is at least able to use the filesystem that much.
+x Try to just make a filesystem with identical contents afaict [didn't work, see above]
 x I took a backup of the rootdisk with the default options (restore -t indicates it's an "inode backup") and restoring it to a larger disk creates a working disk
 x maybe something else like stock tar or some other tar from source [no]
 . maybe linstall can just build one in place
