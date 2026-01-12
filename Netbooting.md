@@ -95,6 +95,11 @@ One thing needed to put more stuff on the rootdisk is to have a larger rootdisk;
 ```
 x I tried to just shell script the preparation of identical disk contents, but this doesn't work -- I get errors about missing the console devices (/dev/systty etc.) These messages come from /etc/maint, so init is at least able to use the filesystem that much.
 x I took a backup of the rootdisk with the default options (restore -t indicates it's an "inode backup") and restoring it to a larger disk creates a working disk
-. maybe something else like stock tar or some other tar from source
+x maybe something else like stock tar or some other tar from source [no]
 . maybe linstall can just build one in place
 ```
+
+Turns out the issue is just that the device nodes just have to be created for the right site; when you create them whether with mknod by default or with whatever tar uses it creates them for the current site (typically 1 in a standalone system)
+But with mknod with an additional param with the sitename it creates them for the corresponding site (based on the entry in the current /etc/site for that sitename but typically for 31 generic)
+And restoring from the inode backup it creates device nodes with whatever settings they had saved
+Idk if there are other site-specific files possible in general but this is the only hangup for the root disk.
