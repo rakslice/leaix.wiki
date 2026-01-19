@@ -9,3 +9,5 @@ Some additional things that may be useful:
 [[VirtualBox and RAM]], or getting more than 16mb in AIX on non-PS/2 machines
 
 [[VirtualBox and disks]]
+
+[[AIX minidisks/slices]]
