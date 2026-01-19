@@ -1,4 +1,4 @@
-So the typical question about disk driver implementation in unixes of this vintage is: how they do sub-partition slices (a.k.a. "minidisks" here) work on this one? Beyond the [Technical Reference](http://ps-2.kev009.com/aixps2/boo2pdf/SC23-2300-01_AIX_PS2_and_System370_Technical_Reference_Mar_1991.pdf), there is a wealth of information you can get out of the headers, in particular see `minidisk.h` and `mdisk.h`.
+So the typical question about disk driver implementation in unixes of this vintage is: how the sub-partition slices (a.k.a. "minidisks" here) work on this one? Beyond the [Technical Reference](http://ps-2.kev009.com/aixps2/boo2pdf/SC23-2300-01_AIX_PS2_and_System370_Technical_Reference_Mar_1991.pdf), there is a wealth of information you can get out of the headers, in particular see `minidisk.h` and `mdisk.h`.
 
 A quick summary:
 
@@ -12,3 +12,7 @@ AIX PS/2 uses 4096-byte logical blocks, which is why there's room for 7 sectors 
 
 Each minidisk has a type code; there are dedicated swap and dump and effectively pipe and bad block minidisk types, and other normal filesystem type minidisks all share the same type. The root disk is distinguished by its mount point string "/".
 
+To document:
+- The minor number allocation for standalone drivers
+- The xhd scheme
+- There's furthermore a whole combined scsi mess but I probably won't go into it
