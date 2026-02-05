@@ -52,14 +52,14 @@ x ability for the ramdisk driver to use a built in image
 x patchdeck settings to use the root device from ramdisk)
 x packer working on kernel
 . patch to bootdisks' fs' `/boot` bootloader to skip enabling the root disk prompt screen for the "Run system from hard disk" "no" case
-x a way to actually build a working rootdisk on a fresh larger fs [technically yes, but further investigation is required]
+x a way to actually build a working rootdisk on a fresh larger fs [technically yes; current process is very rube-goldberg-device]
 ```
 Just for diskless installation:
 ```
 x script change to work around stage 1 vs stage 2 /etc/maint runs when root is not on a floppy
 . whatever is necessary to automatically pick the network install option
-. whatever is necessary to get the network install to not prompt for or mount an additional netmagic floppy fs
-. whatever is necessary to get the network install option to work with tools in the root fs rather than mounted somewhere
+x maint patch to remove the prompt for and mount of an additional netmagic floppy fs
+x add the netmagic disk contents (expected by the preexisting process to be mounted at /installopt) to the root disk fs for the ramdisk, and add them to the list of things copied from the root disk during the minimal root fs minidisk creation
 ```
 Just for ramdisk + nfs:
 ```
