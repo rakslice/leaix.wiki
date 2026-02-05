@@ -51,12 +51,13 @@ x ramdisk driver
 x ability for the ramdisk driver to use a built in image
 x patchdeck settings to use the root device from ramdisk)
 x packer working on kernel
-. patch to bootdisks' fs' `/boot` bootloader to skip enabling the root disk prompt screen for the "Run system from hard disk" "no" case
+x patch to bootdisks' fs' `/boot` bootloader to skip enabling the root disk prompt screen for the "Run system from hard disk" "no" case
 x a way to actually build a working rootdisk on a fresh larger fs [technically yes; current process is very rube-goldberg-device]
 ```
 Just for diskless installation:
 ```
-x script change to work around stage 1 vs stage 2 /etc/maint runs when root is not on a floppy
+x script change to work around stage 1 vs stage 2 /etc/maint runs when root is not on a floppy [sort of... see next bullet and note]
+. pick a different condition for running stage 2 /etc/maint that remains true after stage 2 is complete
 . whatever is necessary to automatically pick the network install option
 x maint patch to remove the prompt for and mount of an additional netmagic floppy fs
 x add the netmagic disk contents (expected by the preexisting process to be mounted at /installopt) to the root disk fs for the ramdisk, and add them to the list of things copied from the root disk during the minimal root fs minidisk creation
@@ -66,6 +67,9 @@ Just for ramdisk + nfs:
 . figure out how to skip the initial menu choices
 . working out whatever is required for a rootdisk for regular use that mounts the rest of the system over nfs
 ```
+Note about `/etc/maint` stage 2:
+The condition I'm using to decide to do the stage 2 `/etc/maint` run (with `-c`) becomes false when the root fs is copied, such that if you pick certain menu choices you get back to the stage 1 menu; and there is a bug where if you break out of the stage 1 menu it deletes all the existing partitions. Needless to say this is not what we want.
+
 
 ## General notes on the situation
 
