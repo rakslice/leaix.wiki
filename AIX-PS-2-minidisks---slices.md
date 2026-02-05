@@ -1,4 +1,8 @@
-So the typical question about disk driver implementation in unixes of this vintage is: how the sub-partition slices (a.k.a. "minidisks" here) work on this one? Beyond the [Technical Reference](http://ps-2.kev009.com/aixps2/boo2pdf/SC23-2300-01_AIX_PS2_and_System370_Technical_Reference_Mar_1991.pdf), there is a wealth of information you can get out of the headers, in particular see `minidisk.h` and `mdisk.h`.
+AIX, like other unixes of this era, within its PC-style MBR partitions uses its own sub-partition slices, which AIX calls "minidisks", for individual filesystems.
+
+So the typical question about disk driver implementation: how are the details of the slices stored on this one? Beyond the [Technical Reference](http://ps-2.kev009.com/aixps2/boo2pdf/SC23-2300-01_AIX_PS2_and_System370_Technical_Reference_Mar_1991.pdf), there is a wealth of information you can get out of the headers, in particular see `minidisk.h` and `mdisk.h`.
+
+The record for this is called the vtoc (a generic term, stands for Volume Table of Contents).
 
 A quick summary:
 
