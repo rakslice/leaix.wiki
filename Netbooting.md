@@ -106,7 +106,7 @@ x maybe something else like stock tar or some other tar from source [no]
 . maybe linstall can just build one in place
 ```
 
-Turns out the issue is just that the device nodes just have to be created for the right site; when you create them whether with mknod by default or with whatever tar uses it creates them for the current site (typically 1 in a standalone system)
+Turns out the issue is just that the device nodes just have to be created for the right site; when you create them with mknod without specifying a site or with whatever call tar uses they are created for the current site (typically 1 in a standalone system)
 But with mknod with an additional param with the sitename it creates them for the corresponding site (based on the entry in the current /etc/site for that sitename but typically for 31 generic)
 ```
 # mknod foo b 12 34 generic
