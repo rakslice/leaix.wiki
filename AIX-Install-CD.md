@@ -6,6 +6,8 @@ So i've got a quorum of things:
 - modifications to upx so it can pack an svr coff binary with aix magic such as the aix kernel so we can get the kernel with that ramdisk image down to fitting into a relatively smalller amount of space https://codeberg.org/rakslice/upx_aix_ps2
 - scripts to create a stripped down custom boot disk, configured to use that ramdisk root, and with enough space freed by removing unnecessary standalone tools such that you can fit that packed kernel on it as still a single hd floppy that will work with the existing bootloader https://codeberg.org/rakslice/aix_customboot
 
+For more background and thinking that led to those things see [[Netbooting]].
+
 This basically leads to a point where we can tie the whole mess together with some installation CD creation scripts:
 https://codeberg.org/rakslice/aix_cd
 
