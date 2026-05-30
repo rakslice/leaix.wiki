@@ -26,7 +26,11 @@ Other things that are just there for my installation scripts to also install:
 
 `leaix.tar` - my amd pcnet pci driver, the project you're on
 
-So what can you use that CD with:
+What the script runs on:
+
+The script runs on a linux system with `genisoimage`. I use the same Debian 8 32-bit VM that I use to host my NFS <4 mounts for ancient ps/2 aix clients and such.
+
+So what can you use the produced install CD with hardware wise:
 
 A current (~7.1+) virtualbox vm configured with os other-other/unknown (not the 64-bit one), with an hd on the ide primary controller, and the CD as ide secondary device 0, and with a floppy controller with an empty drive added (it will worth without but the kernel's unwanted floppy tape drivers and such detection takes longer to time out on boot). I use the pcnet-iii networking with nat, and disable the usb and audio because they aren't supported.
 
