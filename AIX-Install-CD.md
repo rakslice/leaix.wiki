@@ -42,7 +42,7 @@ The flow of the installation with this CD:
 When it gets to installing the U436295 update image (the part of the PTF0024 update with the updates for the kernel and base operating system), you'll be prompted to manually say what parts of the update you want to apply; choose `5` for "All of the Above Updates" and `y` to continue without reviewing the details or just enter to review them.
 8. At the end of the script it will `halt` rather than rebooting; take out the CD so we boot from the HD kernel. If you're using a VM, power off the VM and start it again. (This is so that the bogus idea of system time left by the mangled legacy time handling previously will be replaced by the actual time for the now-patched working time handling.)
 9. The system will boot into multuser mode, and it should now do its first time setup which includes a kernel rebuild, which will prompt to reboot. Press enter.
-10. From here on, i need to have smaller modular pieces, but for now you can `cd /installopt` and run `./install_rest.sh` which installs various other installp packages. It will start by prompting you to put the CD back in.
+10. From here on, i need to rework this at some point to have smaller modular pieces, but for now you can `cd /installopt` and run `./install_rest.sh` which installs various other installp packages. It will start by prompting you to put the CD back in.
 A few things in there prompt for stuff:
 - The tcp/ip package asks what to use for the ip (for virtualbox NAT use 10.0.2.15)
 - The other 3 `updatep` update packages will ask what updates to install, which you will have to revisit on your own if you choose something other than the 'all of the above' type option.
