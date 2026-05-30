@@ -13,6 +13,7 @@ Basically what `make_iso.bash` takes as input files not supplied in the repo:
 
 
 `image` - the boot disk image, which you can eventually produce by `aix_customboot` after going through the above other things like building a ship in a bottle
+
 `original_images/*` - all of the single file images of all of the lpp software (for `installp`), and the single file images of the updates (for `updatep`.) See `original_images.sha256sum` for the file names i have used. 
 
   You can create single images for multi-disk lpp software using the "CREATING INSTALL IMAGES FOR NETWORK INSTALLATION" instructions from [the U436295 release notes](http://web.archive.org/web/20251108221520/https://www.ardent-tool.com/AIX_1-3/AIX_PTF0024_U436295.html). idk if the checksums of these are reproducible because of the timestamps.
