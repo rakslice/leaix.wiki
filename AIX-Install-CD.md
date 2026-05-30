@@ -21,7 +21,9 @@ Basically what `make_iso.bash` takes as input files not supplied in the repo:
   The only copy i've found of the single-file update images are [Ardent tool's](https://ardent-tool.com/AIX_1-3/AIX_PTF0024.html), which have been through a LF->CRLF mangle presumably by ftp ascii mode download on a dos machine, but you know what to do, and the checksums will match once they are fixed.
 
 Other things that are just there for my installation scripts to also install:
+
 `atahd.o` - the replacement ide driver (obviously in addition to the one built into the kernel in the image which is used until you're booting from the machine and have updated it)
+
 `leaix.tar` - my amd pcnet pci driver, the project you're on
 
 So what can you use that CD with:
