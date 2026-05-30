@@ -1,7 +1,7 @@
 So i've got a quorum of things:
 
 - a very initial preliminary just-starting-to-work here-be-dagrons experimental ide driver based on heavily cutting up one for unixware, that will run disks in lba mode which i've arbitrarily cut off at 8gb because that appears to make the installer not too unhappy, and will run atapi drives well enough to work with the primitive aix cd infrastructure https://github.com/rakslice/ide
-- a ramdisk driver, which can be used as the root disk, and can have the initial image prebuilt into the kernel https://github.com/rakslice/aix_ramdisk
+- a ramdisk driver ported from netbsd, which can be used as the root disk, and can have the initial image prebuilt into the kernel https://github.com/rakslice/aix_ramdisk
 - scripts to create a combined root and net disk for use as that ramdisk image, where there is a replacement instructions script for the network install option, and where stuff has been patched out in the /etc/maint installation program to skip unnecessary disk swaps etc https://codeberg.org/rakslice/aix_root_net_disk
 - modifications to upx so it can pack an svr coff binary with aix magic such as the aix kernel so we can get the kernel with that ramdisk image down to fitting into a relatively smalller amount of space https://codeberg.org/rakslice/upx_aix_ps2
 - scripts to create a stripped down custom boot disk, configured to use that ramdisk root, and with enough space freed by removing unnecessary standalone tools such that you can fit that packed kernel on it as still a single hd floppy that will work with the existing bootloader https://codeberg.org/rakslice/aix_customboot
