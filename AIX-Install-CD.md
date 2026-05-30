@@ -46,3 +46,14 @@ When it gets to installing the U436295 update image (the part of the PTF0024 upd
 A few things in there prompt for stuff:
 - The tcp/ip package asks what to use for the ip (for virtualbox NAT use 10.0.2.15)
 - The other 3 `updatep` update packages will ask what updates to install, which you will have to revisit on your own if you choose something other than the 'all of the above' type option.
+
+Bugs/Notes
+
+The net configuration commands are e.g.
+```
+ifconfig eth0 10.0.2.15 netmask 255.255.255.0
+route add net default 10.0.2.2 10
+```
+You can put these in `/local/rc.tcpip.local` to have it configured automatically at boot.
+
+At some point something in there will replace the `/dev/rcd0` major 3 minor 64 or so device node for the secondary device 0 CD-ROM with one with different values, at which point CDs won't mount or detect properly; just delete it and recreate with the right values with `mknod`.
