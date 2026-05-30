@@ -11,3 +11,5 @@ Some additional things that may be useful:
 [[VirtualBox and disks]]
 
 [[AIX minidisks/slices|AIX-PS-2-minidisks---slices]]
+
+[[AIX Install CD]]
