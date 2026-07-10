@@ -1,6 +1,6 @@
 This is going to be a little terse but a lot better than nothing for posterity.
 
-What is xhd?
+## What is xhd?
 
 Basically xhd is a system in AIX 1.x so that multiple unrelated disk drivers in the system can share a single device major number (actually two one for AIX slices and one for real MBR partitions, but a single *set* of device major numbers), and within those majors share the device minor number space dynamically, so that for instance you can move all your drives from one brand disk controller to another that both need different drivers and you can keep all the drivers in the kernel at once without rebuliding anything and at least have it just work (or rather to allow the remote possibility of it just working if everything happens to get the same drive numbers with the new arrangement).  Also this scheme probably makes a few tiny improvements to the driver callbacks with more useful common code.
 
@@ -16,3 +16,7 @@ https://github.com/rakslice/ide/blob/336577b37a9d97b785a0729bdac5f011c784619f/id
 
 The tl;dr of then how the minor device number space is used is that the high 11 bits are used as the xhd drive number, your individual xhd-using driver gets some number of drive entries it asks for as a contiguous range within that and xhd figures out what offset to put that range at within that number space when the drivers are being initialized. And then the low 5 bits are there for use for per-drive device purposes (slices, partitions etc.)
 https://github.com/rakslice/ide/blob/aix_ps2_test_merge/ide.h#L202
+
+## What majors does xhd normally use?
+
+Typically xhd's own major, which is the one used for slices, is `3`, and the secondary one ("an alternate major device for minidisk drivers that addresses the disk as dos partitions"), which goes into `/etc/master` as `mxhd`, is `14`.
