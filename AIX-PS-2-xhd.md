@@ -1,0 +1,18 @@
+This is going to be a little terse but a lot better than nothing for posterity.
+
+What is xhd?
+
+Basically xhd is a system in AIX 1.x so that multiple unrelated disk drivers in the system can share a single device major number (actually two one for AIX slices and one for real MBR partitions), and within those majors share the device minor number space dynamically, so that for instance you can move all your drives from one brand scsi controller to another and keep all the drivers in the kernel at once and at least have the remote possibility of it just working if everything happens to get the same drive numbers on the new kernel.  Also this scheme probably makes a few tiny improvements to the driver callbacks with more useful common code.
+
+The most of the basics of the xhd interface are defined in the aix headers' `xhd.h`. Each driver that uses it provides a static `struct xhd_link` instance for xhd, and in its `*dd*init()` it populates that struct with defaults, pointers to its various driver callback functions, and some other metadata, and calls `xhd_register_dd()` on it.
+
+https://github.com/rakslice/ide/blob/336577b37a9d97b785a0729bdac5f011c784619f/ide_aix.c#L306
+
+The other bits of the interface are just an extern array to get the xhd major numbers, and a helper function `hdinitpart()` for reading the partition and vtoc info.
+
+https://github.com/rakslice/ide/blob/336577b37a9d97b785a0729bdac5f011c784619f/ide_aix.c#L87
+
+(For the basics of where the vtocs are at and what they refer to see [[AIX PS 2 minidisks   slices]])
+
+The tl;dr of then how the minor device number space is used is that the high 11 bits are used as the xhd drive number, your individual xhd-using driver gets some number of drive entries it asks for within that and xhd figures out what offset to put that range at within that number space when the drivers are being initialized. And then the low 5 bits are there for use for per-drive device purposes (slices, partitions etc.)
+https://github.com/rakslice/ide/blob/aix_ps2_test_merge/ide.h#L202
