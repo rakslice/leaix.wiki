@@ -18,5 +18,4 @@ Each minidisk has a type code; there are dedicated swap and dump and effectively
 
 To document:
 - The minor number allocation for standalone drivers
-- The xhd combined disk driver scheme which sort of explains why there are such limited tools
 - There's furthermore a whole combined scsi mess but I probably won't go into it
