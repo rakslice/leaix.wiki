@@ -14,5 +14,5 @@ https://github.com/rakslice/ide/blob/336577b37a9d97b785a0729bdac5f011c784619f/id
 
 (For the basics of where the vtocs are at and what they refer to see [[AIX PS 2 minidisks   slices]])
 
-The tl;dr of then how the minor device number space is used is that the high 11 bits are used as the xhd drive number, your individual xhd-using driver gets some number of drive entries it asks for within that and xhd figures out what offset to put that range at within that number space when the drivers are being initialized. And then the low 5 bits are there for use for per-drive device purposes (slices, partitions etc.)
+The tl;dr of then how the minor device number space is used is that the high 11 bits are used as the xhd drive number, your individual xhd-using driver gets some number of drive entries it asks for as a contiguous range within that and xhd figures out what offset to put that range at within that number space when the drivers are being initialized. And then the low 5 bits are there for use for per-drive device purposes (slices, partitions etc.)
 https://github.com/rakslice/ide/blob/aix_ps2_test_merge/ide.h#L202
