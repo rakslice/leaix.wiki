@@ -19,6 +19,8 @@ https://github.com/rakslice/ide/blob/336577b37a9d97b785a0729bdac5f011c784619f/id
 The tl;dr of then how the minor device number space is used is that the high 11 bits are used as the xhd drive number, your individual xhd-using driver gets some number of drive entries it asks for as a contiguous range within that and xhd figures out what offset to put that range at within that number space when the drivers are being initialized. And then the low 5 bits are there for use for per-drive device purposes (slices, partitions etc.)
 https://github.com/rakslice/ide/blob/aix_ps2_test_merge/ide.h#L202
 
+From this point all the driver's calls go to it through xhd -- its ordinary major is not used and it doesn't register any callbacks through the ordinary device registration calls.
+
 ## What majors does xhd normally use?
 
 Typically xhd's own major, which is the one used for slices, is `3`, and the secondary one ("an alternate major device for minidisk drivers that addresses the disk as dos partitions"), which goes into `/etc/master` as `mxhd`, is `14`.
