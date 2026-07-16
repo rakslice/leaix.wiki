@@ -10,6 +10,28 @@ xhd has its own driver with its own routines provided to the os, and it makes al
 
 The most of the basics of the xhd interface are defined in the aix headers' `xhd.h`. Each driver that uses it provides a static `struct xhd_link` instance for xhd, and in its *dd*`init()` it populates that struct with defaults, pointers to its various driver callback functions, and some other metadata, including flags `INITIALIZED` and `PRESENT` but not `DRIVES_VALID` yet, and calls `xhd_register_dd()` on it.
 
+```
+        ata_xhd_link.next = NULL;
+        ata_xhd_link.drive_offset = 0;
+        ata_xhd_link.driver_name = "atahd";
+        ata_xhd_link.min_drives = 0;
+        ata_xhd_link.max_drives = ATA_MAX_CTRL * ATA_MAX_DRIVES;
+        ata_xhd_link.flags = XHDL_INITIALIZED | XHDL_PRESENT;
+        ata_xhd_link.init = (int(*)())atahdinit;
+        ata_xhd_link.open = (int(*)())wrapped_ataopen;
+        ata_xhd_link.close = (int(*)())wrapped_ataclose;
+        ata_xhd_link.read = ataread;
+        ata_xhd_link.write = atawrite;
+        ata_xhd_link.ioctl = (int(*)())wrapped_ataioctl;
+        ata_xhd_link.park = (int(*)())atahdpark;
+        ata_xhd_link.dump = atadump;
+        ata_xhd_link.strategy = atastrategy;
+        ata_xhd_link.mbstrategy = (int(*)())ata_mbstrategy_trivial;
+        ata_xhd_link.get_partition = (int(*)()) atahd_get_partition;
+
+        xhd_register_dd(&ata_xhd_link);
+```
+
 https://github.com/rakslice/ide/blob/336577b37a9d97b785a0729bdac5f011c784619f/ide_aix.c#L306
 
 The other bits of the interface are just an extern array to get the xhd major numbers, and a helper function `hdinitpart()` for reading the partition and vtoc info.
