@@ -11,6 +11,7 @@ xhd has its own driver with its own routines provided to the os, and it makes al
 The most of the basics of the xhd interface are defined in the aix headers' `xhd.h`. Each driver that uses it provides a static `struct xhd_link` instance for xhd, and in its *dd*`init()` it populates that struct with defaults, pointers to its various driver callback functions, and some other metadata, including flags `INITIALIZED` and `PRESENT` but not `DRIVES_VALID` yet, and calls `xhd_register_dd()` on it.
 
 Example from `atahdinit()`:
+
 https://github.com/rakslice/ide/blob/336577b37a9d97b785a0729bdac5f011c784619f/ide_aix.c#L306
 
 ```
@@ -39,6 +40,7 @@ The other bits of the interface are just an extern array to get the xhd major nu
 
 
 From experimental ide driver:
+
 https://github.com/rakslice/ide/blob/336577b37a9d97b785a0729bdac5f011c784619f/ide_aix.c#L87
 
 ```
