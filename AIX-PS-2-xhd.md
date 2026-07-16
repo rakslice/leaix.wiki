@@ -6,7 +6,7 @@ Basically xhd is a system included in AIX 1.x so that multiple unrelated disk dr
 
 ## How is it used / how does it work?
 
-xhd has its own driver with its own routines provided to the os, and it makes all xhd-controlled disk devices available and accepts all calls about them, and wraps the underlying functionality of drivers participating in xhd. These individual xhd-using drivers also exist as normal drivers with a major number, but they expose only a *dd*`init()` and their own major is not normally used for any devices. They do not register routines for other functionality the usual way, but they provide them by registering callbacks with xhd within their `init()`.
+xhd has its own driver with its own routines provided to the os, and it makes all xhd-controlled disk devices available and accepts all calls about them, and its implementations wrap the underlying functionality of drivers participating in xhd. These individual xhd-using drivers also exist as normal drivers with a major number, but they expose only a *dd*`init()` and their own major is not normally used for any devices. They do not register routines for other functionality the usual way, but they provide them by registering callbacks with xhd within their `init()`.
 
 The most of the basics of the xhd interface are defined in the aix headers' `xhd.h`. Each driver that uses it provides a static `struct xhd_link` instance for xhd, and in its *dd*`init()` it populates that struct with defaults, pointers to its various driver callback functions, and some other metadata, including flags `INITIALIZED` and `PRESENT` but not `DRIVES_VALID` yet, and calls `xhd_register_dd()` on it.
 
