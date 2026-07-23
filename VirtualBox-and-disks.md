@@ -1,17 +1,21 @@
 I generally run with the VirtualBox for AIX 1.3 with the machine type set to Other Other/Unknown; I'm not sure if that has any bearing on this.
 
+In general I accept the default of a maximum number of files/inodes of 10% of the number of blocks.
+I generally use about 350000 blocks for the largest filesystems (`/`, `/u`). I haven't thoroughly tested what might be possible with larger ones.
+
 ## IDE
 
 AIX 1.3 with further updates adds support for regular ISA PC clone hardware (see IX36944 in http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html).
 This means support for commodity IDE hard drives of most such machines.
 
-VirtualBox and Bochs (which have relevant code in common for the IDE controller implementation and BIOS) always run with LBA enabled if you have a large enough drive to need it. (See https://tldp.org/HOWTO/Large-Disk-HOWTO-4.html) They don't have a way to disable LBA and just use >=1024 cylinders directly as-is, which is what you did at the time to use large disks with xBSD and commercial Unix.  On an actual generic 486/Pentium-era machine (or emulator for same such as 86box) you can disable LBA in the BIOS setup, either as a simple toggle somewhere, or though the 'Auto Detect HD' type operation, such as the ones that give you some numbered choices where LBA is the default and this real geometry choice is typically what you get if you enter "1" and is sometimes referred to as "`NORMAL`". (See the red box in the second picture at https://retrocomputing.stackexchange.com/questions/19622/how-can-i-tell-if-my-old-pc-supports-137-gb-hard-drives)
+VirtualBox and Bochs<sup>[<a href="#footnote-1">1</a>]</sup> always run with LBA enabled for drives over 1024/16/63 (~503MB). (See https://tldp.org/HOWTO/Large-Disk-HOWTO-4.html) They don't have a way to disable LBA and just use >=1024 cylinders directly as-is, which is what you did at the time to use large disks with xBSD and commercial Unix.  On an actual generic 486/Pentium-era machine (or emulator for same such as 86box) you can disable LBA in the BIOS setup, either as a simple toggle somewhere, or though the 'Auto Detect HD' type operation, such as the ones that give you some numbered choices where LBA is the default and this real geometry choice is typically what you get if you enter "1" and is sometimes referred to as "`NORMAL`". (See the red box in the second picture at https://retrocomputing.stackexchange.com/questions/19622/how-can-i-tell-if-my-old-pc-supports-137-gb-hard-drives)
 
 This means that what works in AIX in VirtualBox with IDE drives is drives of at most 503mb (ones with at most 1023 cylinders at 16 heads 63 sectors/track.)
 
 The driver only supports the earliest single-channel IRQ 14 controller setup, so this means you can have at most 2 drives.
 
 So you are somewhat space constrained with 2x 503 MB.
+
 
 Every once in a while under sustained disk activity, the system will cough up a message on the console:
 ```
@@ -30,6 +34,14 @@ VBoxManage setextradata "your vm name here" "VBoxInternal/Devices/piix3ide/0/Con
 to avoid the hangs, at the expense of a loss of performance. I haven't tried this.
 See the reference to `IRQDelay` in https://www.virtualbox.org/manual/ch12.html for more info.
 
+<hr>
+
+<p id="footnote-1">
+  <sup><b>1</b></sup> 
+   VirtualBox and Bochs have open source lineage and relevant code in common for the IDE controller implementation and BIOS, and this 
+   is why they have exactly the same situation for this.
+  (<a href="#ide">Back to IDE</a>)
+</p>
 
 ## SCSI
 
@@ -64,3 +76,5 @@ Board not really there
 and the system attempts to proceed without detecting any SCSI drives.
 
 I've found that VirtualBox is not able to boot the default bootloader you get from an AIX install with the boot volume on SCSI with the U436295 update applied, unlike IDE.  As the author of the original AIX 1.3 bochs guide from way back when noted, using a third party boot loader like BTTR software's `bootmgr` can help, but not always -- it seems to depend on some unknown factor I haven't identified; for instance it worked for me with a single 4gb SCSI drive but not with multiple smaller SCSI drives.
+
+
