@@ -46,7 +46,7 @@ Then in `hdparams()` you need a small fix. Where it passes the maximum head valu
 outb(IDE_PORT_DRIVE_HEAD_FLAGS,drive_num << 4 | 0xa0U | (hdinfo[drive_num].trkpcyl - 1U) & 0xf);
 ```
 
-That this isn't the maximum head value doesn't seem to matter for LBA where there is no CHS translation needed anyway.
+That this isn't the actual maximum head value doesn't seem to matter, at least not for LBA mode commands where the drive must not need it anyway.
 
 This works for up to a 2 gig drive but doesn't get through the install for a 4 gig one: the bad blocks check seems to face some problem on larger disks generally where it eventually stops actually doing disk i/o and exponentially slows down.
 
