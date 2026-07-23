@@ -1,6 +1,6 @@
 ## The basics of the fault
 
-The case where `hdintr: null pointer` happens is the case where the `hdtab.ib_active` flag is set, but where the actual queue of `buf`s being processed is empty. The flag being set suggests there is an operation in progress, in which case there must have been something in the queue that was waiting for it to complete. This is a reasonable consistency condition to expect.
+The case where `hdintr: null pointer` happens is the case where the `hdtab.ib_active` flag is set, but where the actual queue of `struct buf`s being processed is empty. The flag being set suggests there is an operation in progress, in which case there must have been something in the queue that was waiting for it to complete. This is a reasonable consistency condition to expect.
 
 ## The basic control flow
 
