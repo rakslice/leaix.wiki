@@ -1,4 +1,8 @@
+## The basics of the fault
+
 The case where `hdintr: null pointer` happens is the case where the `hdtab.ib_active` flag is set, but where the actual queue of `buf`s being processed is empty. The flag being set suggests there is an operation in progress, in which case there must have been something in the queue that was waiting for it to complete. This is a reasonable consistency condition to expect.
+
+## The basic control flow
 
 `hdstrategy()` is the common point in the driver where it gets called to process an I/O operation recorded in a `buf`, whether it's its own `buf` from e.g. `hdread()` and `hdwrite()` or from the OS because of e.g. filesystem activity.
 
@@ -12,4 +16,33 @@ In state 8, it just clears `ib_active` and then `return`s.
 
 All of that is solid in terms of code path; there is no way it could miss clearing `ib_active` when the queue has been emptied, due to some kind of basic control code fault. This must be some kind of race condition.
 
-Concurrency wise, all the critical sections here are provided with interrupt priority levels, provided by the `spl*()` family of functions and the interrupt handler itself.
+## The general concurrency situation
+
+Concurrency wise, all the critical sections here are provided with interrupt priority levels, provided by the `spl*()` family of functions and the interrupt handler itself.  This is a non-multiprocessing system, with only preemption by other processes to worry about. For kernel code, setting a sufficiently high priority level is guaranteed to ensure continued execution.
+
+Each critical section with explicit `spl*()` calls starts by going to the specified priority level while saving the previous priority level, and then at the end restores the priority level to the previous one with `splx()`.
+
+```
+int saved_priority;
+saved_priority = splfoo();
+
+/* ... critical section code ... */
+
+splx(saved_priority);
+```
+
+At the time the interrupt handler is registered, the desired priority level is specified; interrupts are masked from being handled if the current priority level is too high. When the priority level is sufficiently low after an interrupt happens the interrupt is called, with the priority level set to its desired priority level, and the previous priority is restored when it returns.
+
+In unixes where `iodone()` or equivalent can potentially do a `wakeup()`, if `wakeup()` suspends the kernel code and wakes up a process, it saves the current interrupt priority first, and restores it later before the kernel code is resumed.
+
+## The race condition
+
+There are three relevant critical sections here:
+- If `hdenqueue()` decides to enqueue, the enqueue (via `disksort()`) is done within `splblkio()`.
+- If `hdstrategy()` finds that `hdenqueue()` has reported an enqueue, it then starts an `splblkio()` section where it starts the state machine and directly calls `hdintr()` within, as previously noted.
+- When `hdintr()` is registered with `intrattach()`, the requested priority level is `SPL_BLKIO`. When `hdintr()` is run not by being called directly but by being run as an interrupt handler, it is running in a critical section at `splblkio`.
+
+You can probably already see where this is going.
+
+One way or another everything within one `hdintr()` run, such as the emptying of the queue and the clearing of the flag, is within the same critical section; the problem is the blue sky between critical section where the `buf` is queued and the one where the flag is set. If the state machine was already active when the `buf` was queued, it could have an interrupt before the `strategy` can get in to the next critical section, and just hog it for whatever reason until that `buf` operation is complete such that the queue is empty before it exits with the state machine now stopped, and then `strategy` sees the state machine is stopped and sets active.
+
