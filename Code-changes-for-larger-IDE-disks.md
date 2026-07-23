@@ -52,4 +52,4 @@ And that's it. That's all there is to it.
 
 This solution is good for up to a 2 gig drive but doesn't get through the install for a 4 gig one: the bad blocks check seems to face some problem on larger disks generally where it eventually stops actually doing disk i/o and exponentially slows down.
 
-As a pie in the sky goal if I can get some simpler assembly-level function replacement fixes done maybe I can have this as an assembly patch that is actually distributable.
+As a pie in the sky goal if I can get some simpler assembly-level function replacement fixes done maybe I can figure out this whole change as an assembly patch that is actually distributable.
