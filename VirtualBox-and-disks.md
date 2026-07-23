@@ -8,14 +8,19 @@ I generally use about 350000 blocks for the largest filesystems (`/`, `/u`). I h
 AIX 1.3 with further updates adds support for regular ISA PC clone hardware (see IX36944 in http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html).
 This means support for commodity IDE hard drives of most such machines.
 
-VirtualBox and Bochs<sup>[<a href="#footnote-1">1</a>]</sup> always run with LBA enabled for drives over 1024/16/63 (~503MB). (See https://tldp.org/HOWTO/Large-Disk-HOWTO-4.html) They don't have a way to disable LBA and just use >=1024 cylinders directly as-is, which is what you did at the time to use large disks with xBSD and commercial Unix.  On an actual generic 486/Pentium-era machine (or emulator for same such as 86box) you can disable LBA in the BIOS setup, either as a simple toggle somewhere, or though the 'Auto Detect HD' type operation, such as the ones that give you some numbered choices where LBA is the default and this real geometry choice is typically what you get if you enter "1" and is sometimes referred to as "`NORMAL`". (See the red box in the second picture at https://retrocomputing.stackexchange.com/questions/19622/how-can-i-tell-if-my-old-pc-supports-137-gb-hard-drives)
+Contemporary generic systems when AIX 1.x was still relatively recent (486 to Pentium II or so) let you use commercial unix systems with large disks in so called "normal" mode, with > 1024 cylinders, and head and sector counts under the normal limits (16, 63) for compatibility with the legacy AT/IDE I/O interface. On such a machine (or an emulator for the same such as 86box) you can disable LBA in the BIOS setup, either as a simple toggle somewhere, or though the 'Auto Detect HD' type operation, such as the ones that give you some numbered choices where LBA is the default and this real geometry choice is typically what you get if you enter "1" and is sometimes referred to as "`NORMAL`". (See the red box in the second picture at https://retrocomputing.stackexchange.com/questions/19622/how-can-i-tell-if-my-old-pc-supports-137-gb-hard-drives)
 
-This means that what works in AIX in VirtualBox with IDE drives is drives of at most 503mb (ones with at most 1023 cylinders at 16 heads 63 sectors/track.)
+VirtualBox and Bochs<sup>[<a href="#footnote-1">1</a>]</sup> always run with LBA enabled for drives over 1024/16/63 (~503MB). (See https://tldp.org/HOWTO/Large-Disk-HOWTO-4.html) They don't have a way to disable LBA and just use >=1024 cylinders directly as-is, which is what you did at the time to use large disks with xBSD and commercial Unix.  
+
+This means that what works in AIX in VirtualBox with IDE drives with the stock driver is drives of at most 503mb (ones with at most 1023 cylinders at 16 heads 63 sectors/track.)
 
 The driver only supports the earliest single-channel IRQ 14 controller setup, so this means you can have at most 2 drives.
 
 So you are somewhat space constrained with 2x 503 MB.
 
+See [[Code changes for larger disks]].
+
+<hr>
 
 Every once in a while under sustained disk activity, the system will cough up a message on the console:
 ```
@@ -33,6 +38,8 @@ VBoxManage setextradata "your vm name here" "VBoxInternal/Devices/piix3ide/0/Con
 ```
 to avoid the hangs, at the expense of a loss of performance. I haven't tried this.
 See the reference to `IRQDelay` in https://www.virtualbox.org/manual/ch12.html for more info.
+
+See [[investigation of hdintr: null pointer]].
 
 ## SCSI
 
