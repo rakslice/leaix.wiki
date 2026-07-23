@@ -13,3 +13,5 @@ Some additional things that may be useful:
 [[AIX minidisks/slices|AIX-PS-2-minidisks---slices]]
 
 [[AIX Install CD]]
+
+[[AIX PS 2 xhd]]
