@@ -1,3 +1,5 @@
+So where might the disk CHS location handling be that would need to change to support larger disks?
+
 Diving into the stock `hd.o` IDE driver, there are only three places that use the IDE I/O output vectors for geometry values:
 - `hdcalc()`
 - `hdparams()`
