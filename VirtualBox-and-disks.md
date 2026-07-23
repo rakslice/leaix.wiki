@@ -18,7 +18,7 @@ The driver only supports the earliest single-channel IRQ 14 controller setup, so
 
 So you are somewhat space constrained with 2x 503 MB.
 
-See [[Code changes for larger disks]].
+See [[Code changes for larger IDE disks]].
 
 <hr>
 
