@@ -48,7 +48,7 @@ Then in `hdparams()` you need a small fix. In this legacy interface, there are o
 outb(IDE_PORT_DRIVE_HEAD_FLAGS,drive_num << 4 | 0xa0U | (hdinfo[drive_num].trkpcyl - 1U) & 0xf);
 ```
 
-That this isn't the actual maximum head value doesn't seem to matter, at least not for LBA mode commands where the drive must not need it anyway.
+That this isn't the actual maximum head value doesn't seem to matter, at least not for LBA mode locations where the drive doesn't need to translate from a virtualized CHS location anyway.
 
 And that's it. That's all there is to it.
 
