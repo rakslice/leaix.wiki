@@ -36,7 +36,8 @@ See the reference to `IRQDelay` in https://www.virtualbox.org/manual/ch12.html f
 
 <hr>
 
-<p id="footnote-1">
+### Footnote 1
+<p>
   <sup><b>1</b></sup> 
    VirtualBox and Bochs have open source lineage and relevant code in common for the IDE controller implementation and BIOS, and this 
    is why they have exactly the same situation for this.
