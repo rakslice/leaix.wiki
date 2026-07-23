@@ -9,7 +9,7 @@ Diving into the stock `hd.o` IDE driver, there are only three places that use th
 
 `hdpark()` is only used with the `lz` value to park the drives when shutting down.
 
-This leaves `hdcalc()`. All of the actual geometry value output for I/O operations is done within `hdcalc()`. This basically nicely wraps up all the logical block address to CHS translation in this one function. And `hdcalc()` always works from a logical block number -- this means operations are already never internally specified using CHS values.
+This leaves `hdcalc()`. All of the actual geometry value output for I/O operations is done within `hdcalc()`. All the logical block address to CHS translation in already nicely wrapped up in this one function. And `hdcalc()` always works from a logical block number -- this means operations are already never internally specified using CHS values.
 
 There are basically two things that need to change in the driver to work with LBA drives at a proof of concept level.
 
