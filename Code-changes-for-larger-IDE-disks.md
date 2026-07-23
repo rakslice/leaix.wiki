@@ -40,7 +40,7 @@ In `hdcalc()`, if the drive has more than 16 heads (a.k.a. tracks per cylinder),
 }
 ```
 
-Then in `hdparams()` you need a small fix. Where it passes the maximum head value, you need to mask this to `0xf` so it doesn't clobber the status bits:
+Then in `hdparams()` you need a small fix. Where it passes the maximum head value, you need to mask this with `0xf` so it doesn't clobber the status bits:
 
 ```
 outb(IDE_PORT_DRIVE_HEAD_FLAGS,drive_num << 4 | 0xa0U | (hdinfo[drive_num].trkpcyl - 1U) & 0xf);
