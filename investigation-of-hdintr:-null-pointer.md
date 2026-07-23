@@ -2,7 +2,7 @@
 
 Sometimes, while doing I/O normally and in the absence of any other problem, the system outputs `hdintr: null pointer` to the console and stops dead, requiring a manual forced reset.
 
-The case where the `hdintr: null pointer` error happens is the case where the `hdtab.ib_active` flag is set, but where the actual queue of `struct buf`s being processed is empty. The flag being set suggests there is an operation in progress, in which case there must have been something in the queue that was waiting for it to complete. This is a reasonable consistency condition to expect.
+The case in the `hd` driver where the `hdintr: null pointer` error happens is the case where the `hdtab.ib_active` flag is set, but where the actual queue of `struct buf`s being processed is empty. The flag being set suggests there is an operation in progress, in which case there must have been something in the queue that was waiting for it to complete. This is a reasonable consistency condition to expect.
 
 ## The basic control flow
 
