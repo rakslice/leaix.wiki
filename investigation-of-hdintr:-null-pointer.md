@@ -18,7 +18,7 @@ All of that is solid in terms of code path; there is no way it could miss cleari
 
 ## The general concurrency situation
 
-Concurrency wise, all the critical sections used by driver code here are implemented with interrupt priority levels, provided by the `spl*()` family of functions and the interrupt handler itself.  This is a non-multiprocessing system, with only preemption by other processes to worry about. For kernel code, setting a sufficiently high priority level is guaranteed to ensure continued execution.
+Concurrency wise, all the critical sections used by driver code here are implemented with interrupt priority levels, accessed with the `spl*()` family of functions and the interrupt handler registration itself.  This is a non-multiprocessor system, with only preemption by other processes to worry about. For kernel code, setting a sufficiently high priority level is guaranteed to ensure continued execution.
 
 Each critical section with explicit `spl*()` calls starts by going to the specified priority level while saving the previous priority level, and then at the end restores the priority level to the previous one with `splx()`.
 
