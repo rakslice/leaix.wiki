@@ -17,3 +17,5 @@ Some additional things that may be useful:
 More driver code/internals oriented things:
 
 [[AIX PS 2 xhd]]
+
+[[Console output during the install process]]
