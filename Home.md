@@ -14,4 +14,6 @@ Some additional things that may be useful:
 
 [[AIX Install CD]]
 
+More driver code/internals oriented things:
+
 [[AIX PS 2 xhd]]
