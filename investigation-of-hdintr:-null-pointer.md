@@ -51,7 +51,7 @@ One way or another everything within one `hdintr()` run, such as the emptying of
 
 ## Possible Fixes
 
-1. Trivially, the `hdintr: null pointer` case could just read the IDE status port to clear the interrupt and set `ib_active` to `0` again. What would be wrong with that? It's not clear what this stop is intended to protect against.
+1. Trivially, to work around the hard stop symptom, the `hdintr: null pointer` case could just read the IDE status port to clear the interrupt and set `ib_active` to `0` again. What would be wrong with that? It's not clear what this stop is intended to protect against.
 
 2. We could put the whole `hdstrategy()` part with the `hdenqueue()` and the flag setting and `hdintr()` call into one big critical section.  This would solve the problem of the space between two separate critical sections.  It would have a performance impact of having interrupts turned off for a longer stretch; I'm not sure to what degree or what the impact would be.
 
