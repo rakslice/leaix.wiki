@@ -11,7 +11,7 @@ This leaves `hdcalc()`. All of the actual geometry value output for I/O operatio
 
 There are basically two things that need to change in the driver to work with LBA drives at a proof of concept level.
 
-In `hdcalc()`, if the drive has more than 16 heads (a.k.a. tracks per cylinder), specify the geometry in LBA mode instead. You do this by also passing `0x40` set in the flags and where the cylinder, sector, and head values would go, passing 28-bits of logical block address as shown instead:
+In `hdcalc()`, if the drive has more than 16 heads (a.k.a. tracks per cylinder), specify the geometry for the individual I/O operation in LBA mode instead. You do this by also passing `0x40` set in the flags and where the cylinder, sector, and head values would go, passing 28-bits of logical block address as shown instead:
 
 ```
   /* ... */
