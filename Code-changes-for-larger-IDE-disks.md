@@ -25,7 +25,7 @@ In `hdcalc()`, if the drive has more than 16 heads (a.k.a. tracks per cylinder),
   } else {
 
     // extremely cheesy LBA28 impl. we're just going to assume LBA is supported
-    // because the existing implementation was broken for the > 16 heads case; this can't make it any worse
+    // because the existing implementation was already broken for > 16 heads; this can't make it any worse
 
     outb(IDE_PORT_DEVICE_CONTROL, 0);
     outb(IDE_PORT_ERROR_IN_FEATURES_OUT,hdinfo[drive_num].wpcom >> 2);
