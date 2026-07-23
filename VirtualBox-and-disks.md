@@ -34,16 +34,6 @@ VBoxManage setextradata "your vm name here" "VBoxInternal/Devices/piix3ide/0/Con
 to avoid the hangs, at the expense of a loss of performance. I haven't tried this.
 See the reference to `IRQDelay` in https://www.virtualbox.org/manual/ch12.html for more info.
 
-<hr>
-
-### Footnote 1
-<p>
-  <sup><b>1</b></sup> 
-   VirtualBox and Bochs have open source lineage and relevant code in common for the IDE controller implementation and BIOS, and this 
-   is why they have exactly the same situation for this.
-  (<a href="#ide">Back to IDE</a>)
-</p>
-
 ## SCSI
 
 In the PTF 0024 release notes http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html there is a note:
@@ -79,3 +69,12 @@ and the system attempts to proceed without detecting any SCSI drives.
 I've found that VirtualBox is not able to boot the default bootloader you get from an AIX install with the boot volume on SCSI with the U436295 update applied, unlike IDE.  As the author of the original AIX 1.3 bochs guide from way back when noted, using a third party boot loader like BTTR software's `bootmgr` can help, but not always -- it seems to depend on some unknown factor I haven't identified; for instance it worked for me with a single 4gb SCSI drive but not with multiple smaller SCSI drives.
 
 
+
+<hr>
+
+### Footnote 1
+<p>
+   VirtualBox and Bochs have open source lineage and relevant code in common for the IDE controller implementation and BIOS, and this 
+   is why they have exactly the same situation for this.
+  (<a href="#ide">Back to IDE</a>)
+</p>
