@@ -48,3 +48,11 @@ You can probably already see where this is going.
 
 One way or another everything within one `hdintr()` run, such as the emptying of the queue and the clearing of the flag, is within the same critical section; the problem is the blue sky between the two critical sections where the `buf` is queued and where the `active` flag is set. If the state machine was already active when the `buf` was queued, it could have an interrupt just after the critical section where the `buf` was queued, but before the `strategy` can get in to the critical section where the flag is set, and just hog it for whatever reason until that `buf` operation is complete such that the queue is empty before it exits with the state machine now stopped. Then `strategy`'s critical section starts and sees the state machine is stopped and sets `active`, and now the queue is empty but `active` is set.
 
+
+## Possible Fixes
+
+1. Trivially, the `hdintr: null pointer` case could just read the IDE status port to clear the interrupt and set `ib_active` to `0` again. What would be wrong with that? It's not clear what this stop is intended to protect against.
+
+2. We could put the whole `hdstrategy()` part with the `hdenqueue()` and the flag setting and `hdintr()` call into one big critical section.  This would solve the problem of the space between two separate critical sections.  It would have a performance impact of having interrupts turned off for a longer stretch; I'm not sure to what degree or what the impact would be.
+
+3. Inside the critical section in `hdstrategy()` for the case where something was enqueued, change the condition so that it checks that `ib_active` is `0` *and* that the queue still has something in it before proceeding.
