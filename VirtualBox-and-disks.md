@@ -10,6 +10,10 @@ This means support for commodity IDE hard drives of most such machines.
 
 Contemporary generic systems when AIX 1.x was still relatively recent (486 to Pentium II or so) let you use commercial unix systems with large disks in so called "normal" mode, with > 1024 cylinders, and head and sector counts under the normal limits (16, 63) for compatibility with the legacy AT/IDE I/O interface. On such a machine (or an emulator for the same such as 86box) you can disable LBA in the BIOS setup, either as a simple toggle somewhere, or though the 'Auto Detect HD' type operation, such as the ones that give you some numbered choices where LBA is the default and this real geometry choice is typically what you get if you enter "1" and is sometimes referred to as "`NORMAL`". (See the red box in the second picture at https://retrocomputing.stackexchange.com/questions/19622/how-can-i-tell-if-my-old-pc-supports-137-gb-hard-drives)
 
+> The “Large” method stores physical geometry information in the FDPT. That breaks operating systems which read the FDPT and then use the BIOS INT 13h interface to access the disk. However, an operating system which reads the FDPT and accesses the disk directly can obtain the expected information that way.
+- Michal Necasek, https://www.os2museum.com/wp/the-fixed-disk-parameter-table/
+
+
 VirtualBox and Bochs<sup>[<a href="#footnote-1">1</a>]</sup> always run with LBA enabled for drives over 1024/16/63 (~503MB). (See https://tldp.org/HOWTO/Large-Disk-HOWTO-4.html) They don't have a way to disable LBA and just use >=1024 cylinders directly as-is, which is what you did at the time to use large disks with xBSD and commercial Unix.  
 
 This means that what works in AIX in VirtualBox with IDE drives with the stock driver is drives of at most 503mb (ones with at most 1023 cylinders at 16 heads 63 sectors/track.)
