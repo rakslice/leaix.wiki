@@ -39,7 +39,7 @@ In unixes where `iodone()` or equivalent can potentially do a `wakeup()`, if `wa
 
 There are three relevant critical sections here:
 - If `hdenqueue()` decides to enqueue, the enqueue (via `disksort()`) is done within `splblkio()`.
-- If `hdstrategy()` finds that `hdenqueue()` has reported an enqueue, it then starts an `splblkio()` section where it starts the state machine and directly calls `hdintr()` within, as previously noted.
+- If `hdstrategy()` finds that the return value from `hdenqueue()` indicates it enqueued something, it then has an `splblkio()` section where it starts the state machine and directly calls `hdintr()` within, as previously noted.
 - When `hdintr()` is registered with `intrattach()`, the requested priority level is `SPL_BLKIO`. When `hdintr()` is run not by being called directly but by being run as an interrupt handler, it is running in a critical section at `splblkio`.
 
 You can probably already see where this is going.
