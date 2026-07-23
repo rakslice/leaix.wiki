@@ -7,5 +7,5 @@ To re-enable output:
 
 ```
 extern int NOCONS;
-NOCONS = 1;
+NOCONS = 0;
 ```
