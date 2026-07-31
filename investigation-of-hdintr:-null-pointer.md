@@ -53,6 +53,11 @@ One way or another everything within one `hdintr()` run, such as the emptying of
 
 1. Trivially, to work around the hard stop symptom, the `hdintr: null pointer` case could just read the IDE status port to clear the interrupt and set `ib_active` to `0` again. What would be wrong with that? It's not clear what this stop is intended to protect against.
 
-2. We could put the whole `hdstrategy()` part with the `hdenqueue()` and the flag setting and `hdintr()` call into one big critical section.  This would solve the problem of the space between two separate critical sections.  It would have a performance impact of having interrupts turned off for a longer stretch; I'm not sure to what degree or what the impact would be.
+2. We could put the whole `hdstrategy()` part with the `hdenqueue()` and the flag setting and `hdintr()` call into one big critical section.  This would solve the problem of the space between two separate critical sections.  It would have a performance impact of having interrupts turned off for a longer stretch; I'm not sure to what degree or what the impact would be, but i would expect it to be minor if not trivial.
 
 3. Inside the critical section in `hdstrategy()` for the case where something was enqueued, change the condition so that it checks that `ib_active` is `0` *and* that the queue still has something in it before proceeding.
+
+## And to top it all off
+
+And now we're through that, `hdstrategy()` *isn't* the only point for handling `buf`s, there is also a multi-`buf` version, `hdmbstrategy()`.
+The same solutions apply, with the added note for when you're patching `hdmbstrategy()`, that there are multiple `return` statements creating multiple ways out of the function, so when you're making one big critical section it will probably need an `splx()` in every return path.
