@@ -85,7 +85,7 @@ Run this in a scratch directory with `contents/` to put together the disk conten
 ## Doing the network install
 
 Basically then to do a network install you need:
-1. The two boot disks created using the above process
+1. The two boot disks with your network driver, such as those created using the above process
 2. The "install" disk from PTF0024 (create a writable working copy -- this is the root and swap disk for the first stage of the install where the partitioning happens)
 3. The PTF0024 Network Installation Option disk (the `netmagic.U436295` image in the original PTF0024 disk set)
 4. An NFS v2 server with the Base Operating System `opsys` single file version -- you can create this from the BOS floppy disk set by following the directions in the [U436295 release notes](http://ohlandl.ipv7.net/AIX_1-3/AIX_PTF0024_U436295.html) under "`CREATING INSTALL IMAGES FOR NETWORK INSTALLATION`", but take note you'll need to increase your `ulimit` from the default silly value as that will be hit even when you're creating `backup` output files on NFS.
