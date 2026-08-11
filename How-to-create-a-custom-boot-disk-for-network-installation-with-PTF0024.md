@@ -1,3 +1,5 @@
+## Creating a boot disk set
+
 To do a network installation of AIX 1.3 you need a boot disk that has a kernel with the network driver you need; if that's not the stock kernel you need to make your own boot disk.
 
 There are a couple stock scripts in AIX PS/2 for creating boot disks, but these aren't suitable for creating a boot disk equivalent to the original boot disks just with a custom kernel, for the reasons noted:
@@ -80,6 +82,7 @@ I feel like there should be some way to customize the default floppy disk boot m
 
 Run this in a scratch directory with `contents/` to put together the disk contents and then make the boot disks with two blank disks (/ disk images).
 
+## Doing the network install
 
 Basically then to do a network install you need:
 1. The two boot disks created using the above process
@@ -89,4 +92,8 @@ Basically then to do a network install you need:
 
 Any NFS v2 server should suffice; I'm using a Debian 8 box I use for other ancient rather unsafe NFSv2 dinking around, where my export has `(rw,sync,no_subtree_check,no_root_squash)`. If you're accessing the NFS server via NAT (such as slirp) and the server is going to see random high port numbers trying to access it you'll need to add `insecure`.
 
-When doing a network install, the first minidisk setup stage of the installation is the same as a PTF0024 disk install, but after booting from HD for the first time you choose "Network Install", insert the netmagic disk, and answer the prompts for network and server details, and then it installs BOS straight from the network.  You still have to follow the normal PTF0024 procedure for starting from the boot disk again in single user mode and applying the patches before you can boot.  You can at least manually setup and mount your NFS and get the U436295 update from there to avoid more floppy swapping. There's no way to transfer a multi disk update disk set with a `restore`/`backup` like you can the product disk sets, but <a href="https://ardent-tool.com/AIX_1-3/AIX_PTF0024.html">Ardent Tool's copy of the "AIX 1.3 PTF0024" page</a> actually has live links for the single file image versions `U436295.img` and so on. These downloads there are a little bit corrupted, with all the `\n` (`0a`) replaced by `\r\n` (`0d` `0a`) -- probably having come through an FTP client accidentally set to ASCII mode on some part of their journey there -- but it is at least totally information-preserving; writing a smol python script or similar to convert them back will be left as an exercise to the reader.
+When doing a network install, the first minidisk setup stage of the installation is the same as a PTF0024 disk install, but after booting from HD for the first time you choose "Network Install", insert the netmagic disk, and answer the prompts for network and server details, and then it installs BOS straight from the network.
+
+## What then
+
+You still have to follow the normal PTF0024 procedure for starting from the boot disk again in single user mode and applying the patches before you can boot.  You can at least manually setup and mount your NFS and get the U436295 update from there to avoid more floppy swapping. There's no way to transfer a multi disk update disk set with a `restore`/`backup` like you can the product disk sets, but <a href="https://ardent-tool.com/AIX_1-3/AIX_PTF0024.html">Ardent Tool's copy of the "AIX 1.3 PTF0024" page</a> actually has live links for the single file image versions `U436295.img` and so on. These downloads there are a little bit corrupted, with all the `\n` (`0a`) replaced by `\r\n` (`0d` `0a`) -- probably having come through an FTP client accidentally set to ASCII mode on some part of their journey there -- but it is at least totally information-preserving; writing a smol python script or similar to convert them back will be left as an exercise to the reader.
