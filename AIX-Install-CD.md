@@ -1,3 +1,5 @@
+(I now have a sort of canned process for bootstrapping this in a vm, see https://codeberg.org/rakslice/aix_run_automation)
+
 So i've got a quorum of things:
 
 - a very initial preliminary just-starting-to-work here-be-dagrons experimental ide driver based on heavily cutting up one for unixware, that will run disks in lba mode which i've arbitrarily cut off at 8gb because that appears to make the installer not too unhappy, and will run atapi drives well enough to work with the primitive aix cd infrastructure https://github.com/rakslice/ide
