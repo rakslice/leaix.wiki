@@ -16,7 +16,7 @@ As it concerns the queue and the `ib_active` flag, eventually when an individual
 
 In state 8, it just clears `ib_active` and then `return`s.
 
-All of that is solid in terms of code path; there is no way it could miss clearing `ib_active` when the queue has been emptied, due to some kind of basic control code bug. This must be some kind of race condition.
+All of that is solid in terms of code path; as far as I can tell, there is no way it could miss clearing `ib_active` when the queue has been emptied, due to some kind of basic control code bug. This must be some kind of race condition.
 
 ## The general concurrency situation
 
