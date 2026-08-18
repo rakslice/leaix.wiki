@@ -10,7 +10,7 @@ Looking into the code of the `hd` driver, this case where the `hdintr: null poin
 
 The logic of it is fairly straightforward. It calls `hdenqueue()` to check the `buf` to see if it's a valid operation to do, and if it is, to put it in the queue. Then if it queued the `buf`, if `ib_active` isn't set (in other words, its state machine is not already running, with a function in progress presently suspended for an interrupt, or a pending operation in flight that will end with such an interrupt), it sets the initial state and sets `ib_active`, and then directly runs the interrupt handler `hdintr()`.
 
-The main logic of the state machine is in `hdintr()`. The implementation is in a `do {} while (true);` loop, where in the individual state cases, if they just `break`, execution keeps going within this current instance of the interrupt handler run to process the next state.
+The main logic of the state machine is in `hdintr()`. The implementation is in a `do {} while (true);` loop, where in the individual state `switch` `case`s, if they just `break`, execution keeps going within this current instance of the interrupt handler run to process the next state.
 
 As it concerns the queue and the `ib_active` flag, eventually when an individual back-end I/O operation has finished we get to state 7, which checks whether this individual back-end operation is finishing off the entire requested multi-block command. If it is, the queue is advanced to its next `buf`, linked-list wise. If the queue is now empty, then the state machine is shutting down, and we set the next state 8. The last thing before completing state 7 is the `iodone()` call, so if it's possible for it to suspend, the queue is already and empty and state 8 is already set. After that it `break`s.
 
