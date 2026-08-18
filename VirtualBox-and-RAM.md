@@ -7,3 +7,36 @@ AIX PS/2 appears to require [the interrupt 0x15 ah=0xc7 memory map API](http://w
 It's actually the bootloader that's responsible for calling this while in real mode 16-bit code and passing the resulting memory map in to the kernel -- as evidenced by the presence of the corresponding struct in the AIX headers with a description of this in the comments.
 
 Patching the bootloader to not do this and instead give a canned map -- with amounts that also agree with the information available through other supported BIOS calls -- causes it to make available the full RAM of the VM. But see the instructions in the PTF0024 U436295 release notes for changing the kernel virtual address range to avoid corruption with memory amounts over 80mb.
+
+## Very little support, but what exactly?
+
+Coming back to a comment I made about this many years ago:
+
+> in pcem with a VS440FX-based config (just the first emulated system I happened to try) it has no trouble using 64MB, or even 256MB if I make the required kernel config change for >64MB from the U436295 Release Notes
+
+I forgot it working in pcem even happened -- "VS440FX" the Socket 8 Intel VS440FX (Venus) board, and sure enough testing it in 86box now it detects my 64mb config and shows ~15000 pages no problem.
+
+Doing a quick survey of systems in 86box, I find that these ones support it:
+
+socket 5
+- intel advanced/zp (zappa)
+
+socket 7 single v:
+- intel advanced/atx (thor)
+- intel advanced/ev (endeavor)
+- packard bell pb640
+
+socket 7 dual v:
+- intel cu430hx (cumberland)
+- intel tc430hx (tucson)
+- gateway 2000 hitman
+- dell dimension xps pxxxa/mxxxa
+- packard bell multimedia c110
+
+socket 8:
+- intel vs440fx (venus)
+- intel ap440fx (apollo)
+
+Other than ym430tx (yamamoto), which doesn't support it and that makes sense because it's understood to be a licensed asus txp4, intel systems in this socket 5-8 era supported by 86box but not listed here probably just didn't post with my configuration so i couldn't test them far enough to tell one way or the other.  A lot of the other manufacturer systems that support `ah=0xc7` line up with times those vendors would have been in a time to market crunch and probably using intel-provided reference designs with bioses as-is, like the concentration around 430vx.
+
+Beyond what I found from testing, there is very little documentation or even usenet discussion of issues with `int 0x15,ah=0xc7` this that mentions any specific systems supporting it, and what there is centers around later intel ones, like these socket 8 ones as well as pr440fx, dual pentium pro nightshade, and slot 2 440gx and 450nx
