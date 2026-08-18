@@ -8,7 +8,7 @@ Looking into the code of the `hd` driver, this case where the `hdintr: null poin
 
 `hdstrategy()` is the common point in the driver that gets called to process an I/O operation recorded in a `buf`, whether it's the driver's own `buf` from e.g. `hdread()` and `hdwrite()` or from the OS `buf` pool because of e.g. filesystem activity.
 
-The logic of it is fairly straightforward. It calls `hdenqueue()` to check the `buf` to see if it's a valid operation to do, and if it is, to put it in the queue. Then if it queued the `buf`, if `ib_active` isn't set (in other words, its state machine is not already running, with a suspended function in progress or pending operation in flight waiting for an interrupt), it sets the initial state and sets `ib_active`, and then directly runs the interrupt handler `hdintr()`.
+The logic of it is fairly straightforward. It calls `hdenqueue()` to check the `buf` to see if it's a valid operation to do, and if it is, to put it in the queue. Then if it queued the `buf`, if `ib_active` isn't set (in other words, its state machine is not already running, with a function in progress presently suspended for an interrupt, or a pending operation in flight that will end with such an interrupt), it sets the initial state and sets `ib_active`, and then directly runs the interrupt handler `hdintr()`.
 
 The main logic of the state machine is in `hdintr()`. The implementation is in a `do {} while (true);` loop, where in the individual state cases, if they just `break`, execution keeps going within this current instance of the interrupt handler run to process the next state.
 
