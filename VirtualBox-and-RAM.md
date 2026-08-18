@@ -37,6 +37,6 @@ socket 8:
 - intel vs440fx (venus)
 - intel ap440fx (apollo)
 
-Other than ym430tx (yamamoto), which doesn't support it and that makes sense because it's understood to be a licensed asus txp4, intel systems in this socket 5-8 era supported by 86box but not listed here probably just didn't post with my configuration so i couldn't test them far enough to tell one way or the other.  A lot of the other manufacturer systems that support `ah=0xc7` line up with times those vendors would have been in a time to market crunch and probably using intel-provided reference designs with bioses as-is, like the concentration around 430vx.
+Other than ym430tx (yamamoto), which doesn't support it and that makes sense because it's understood to be a licensed asus txp4, intel board systems in this socket 5-8 era supported by 86box but not listed here probably just didn't post with my configuration so i couldn't test them far enough to tell one way or the other.  A lot of the other manufacturer systems that support `ah=0xc7` line up with times those vendors would have been in a time to market crunch and probably using intel-provided reference designs with bioses as-is, like the concentration around 430vx.
 
 Beyond what I found from testing, there is very little documentation or even usenet discussion of issues with `int 0x15,ah=0xc7` this that mentions any specific systems supporting it, and what there is centers around later intel ones, like these socket 8 ones as well as pr440fx, dual pentium pro nightshade, and slot 2 440gx and 450nx
