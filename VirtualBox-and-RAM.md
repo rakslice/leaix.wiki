@@ -14,7 +14,7 @@ Coming back to a comment I made about this many years ago:
 
 > in pcem with a VS440FX-based config (just the first emulated system I happened to try) it has no trouble using 64MB, or even 256MB if I make the required kernel config change for >64MB from the U436295 Release Notes
 
-I forgot it working in pcem even happened -- "VS440FX" the Socket 8 Intel VS440FX (Venus) board, and sure enough testing it in 86box now it detects my 64mb config and shows ~15000 pages no problem.
+I actually wrote that down and then forgot it working in pcem even happened! "VS440FX" is the Socket 8 Intel VS440FX (Venus) board, and sure enough testing it in 86box now it detects my 64mb config and shows ~15000 pages no problem.
 
 Doing a quick survey of systems in 86box, I find that these ones support it:
 
