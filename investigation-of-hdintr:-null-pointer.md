@@ -12,7 +12,7 @@ The logic of it is fairly straightforward. It calls `hdenqueue()` to check the `
 
 The main logic of the state machine is in `hdintr()`. The implementation is in a `do {} while (true);` loop, where in the individual state `switch` `case`s, if they just `break`, execution keeps going within this current instance of the interrupt handler run to process the next state. Only `return`s leave the loop.
 
-As it concerns the queue and the `ib_active` flag, eventually when an individual back-end disk I/O operation has finished we get to state 7, which checks whether this individual disk operation is finishing off the entire requested potentially-multi-block command from the `buf`. If it is, the queue is advanced to its next `buf`, linked-list wise. If the queue is now empty, then the state machine is shutting down, and we set the next state 8. The last thing before completing state 7 is the `iodone()` call, so if it's possible for it to suspend, the queue is already and empty and state 8 is already set. After that it `break`s.
+As it concerns the queue and the `ib_active` flag, eventually when an individual back-end disk I/O operation has finished we get to state 7, which checks whether this individual disk operation is finishing off the entire requested potentially-multi-block command from the `buf`. If it is, the queue is advanced to its next `buf`, linked-list wise. If the queue is now empty, then the state machine is shutting down, and we set the next state 8. The last thing before completing state 7 is the `iodone()` call, so if it's possible for it to suspend, the queue is already empty and state 8 is already set. After that it `break`s.
 
 In state 8, it just clears `ib_active` and then `return`s.
 
