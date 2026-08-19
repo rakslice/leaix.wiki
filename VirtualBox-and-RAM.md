@@ -18,7 +18,7 @@ Coming back to a comment I made about this many years ago:
 
 I actually wrote that down and then forgot it working in pcem even happened! "VS440FX" is the Socket 8 Intel VS440FX (Venus) board, and sure enough testing it in 86box now with a quick AIX install it detects my 64mb config and shows ~15000 pages no problem.
 
-Doing a quick survey of systems in 86box, I find that these ones support it:
+That was a lucky bit of luck. Doing a quick survey of systems in 86box, I find that these ones support it:
 
 socket 5
 - intel advanced/zp (zappa)
