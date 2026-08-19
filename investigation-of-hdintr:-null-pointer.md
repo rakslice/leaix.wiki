@@ -1,6 +1,6 @@
 ## The basics of the fault
 
-Sometimes, while doing I/O normally and in the absence of any other problem, the system outputs `hdintr: null pointer` to the console and stops dead, requiring a manual forced reset.
+Sometimes, while doing I/O normally with the stock AIX PS/2 IDE driver, and in the absence of any other problem, the system outputs `hdintr: null pointer` to the console and stops dead, requiring a manual forced reset.
 
 Looking into the code of the `hd` driver, this case where the `hdintr: null pointer` error happens is the case where the `hdtab.ib_active` flag is set, which indicates that the driver's back-end is already running and it doesn't need to be started again if another operation is enqueued, but where the actual queue of `struct buf`s corresponding to the I/O operations being processed is completely empty. The flag being set suggests there is an operation in progress, in which case there must have been some I/O operation in the queue that was waiting for it to complete. This is a reasonable consistency condition to expect.
 
