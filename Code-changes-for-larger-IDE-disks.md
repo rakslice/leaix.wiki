@@ -1,4 +1,4 @@
-So where might the disk CHS location handling be that would need to change to support larger disks?
+So you have a host machine or vm that supports larger disks and LBA, but the AIX PS/2 stock IDE driver has no idea what to make of this. Where might the disk CHS location handling be in it that would need to change to support larger disks?
 
 Diving into the stock `hd.o` IDE driver, there are only three places that use the IDE I/O output vectors for geometry values:
 - `hdcalc()`
