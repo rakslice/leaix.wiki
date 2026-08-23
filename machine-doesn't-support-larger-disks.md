@@ -47,12 +47,16 @@ Once you've gotten through the first stage install, you can use the initial hard
 
 5. In the final state, when you've got a fully updated system, you'll want to actually boot from the hard disk. But booting the hard drive kernel from the hard drive bootloader with the dynamic disk overlay leaves the system in a bad state.
 
-It will init and use the geometry from the FDPT okay, but then right as the system finishes the boot, as it does an `iret` to activate the newly constructed `gdt` and `ldt`, you get an Invalid TSS error:
+It will init and use the geometry from the FDPT okay, but then right as the system finishes the boot, as it does an `iret` to activate the newly constructed global descriptor tables, you get an Invalid TSS (Task State Segment) error:
 
 ```
 911-450
 SYSTEM Mode Trap: trap type 0xa
+...
+911-454 ... eflags=7286 ...
 ```
+
+The [CPU flags value](https://en.wikipedia.org/wiki/FLAGS_register) there indicates that the Nested Task flag (`0x4000`) is set, which it shouldn't be; AIX is the OS and its TSS wasn't initialized yet.  Obviously the Dynamic Disk Overlay was up to something, but it's served its purpose in delivering the FDPT to the bootloader in real mode, which it has passed to the kernel, and now we just want the overlay gone until the next boot.
 
 This where a further added workaround in the customized IDE driver comes in:
 
