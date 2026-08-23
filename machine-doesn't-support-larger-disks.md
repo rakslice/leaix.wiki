@@ -8,7 +8,7 @@ To recap the IDE disks situation generally, the legacy AT disk interfaces left a
 1. BIOS Interrupt 13h API (used by DOS etc.) is limited to 1024 cylinders but supports >16 heads
 2. The classic CHS (cylinder/head/sector) addressing mode of the IDE interface itself used via I/O ports is limited to 16 heads but supports >1024 cylinders
 
-The common subset of these two limitations is 1024/16/63 == 503MiB, giving us the classic limit.
+The common subset of these two limitations is 1024/16/63 == 503MiB (~528MB), giving us the classic limit.
 
 This limitation is remedied by introducing extra layers that do transformations of the addresses behind the scenes to present a transformed geometry that makes things work.
 
