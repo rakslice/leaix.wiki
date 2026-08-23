@@ -31,8 +31,11 @@ But what do you mean, specifically?
 ## Pieces to solve this:
 
 1. If you have BIOS hangs, not just limited disk size, you'll need to work around it somehow. Apply any BIOS updates that address the problem. Disable disk auto-detection and manually configure the disk with a reduced size.  And some drive-maker-specific versions of overlay software let you override the drive's reported size to work around BIOS problems.
+
 2. To basically detect the larger drive and provide a suitable FDPT, use Dynamic Disk Overlay software.  The most common one is Ontrack Disk Manager. (IBM Disk Manager is a bespoke version of this.) Use the `/n` option for its "BIOS Standard Mode", so that it doesn't use a protective partition which would require the use of Int13h or its own drivers. We're just here for the FDPT and just enough Int 13h to boot, we're not here for the heavily Int 13h DOS and proprietary drivers feature sets of these software packages.  Create a small ~100mb dos partition and delete the proposed extended partition for the remainder, leaving the rest of the disk empty.
+
 3. You'll need an AIX IDE driver that even supports larger disks (see above).
+
 4. To have the installation process see the larger FDPT, you have to chainload the install floppy from DDO's "press space to boot from floppy" prompt rather than booting it directly.  However the DDO's chainloader doesn't want to boot a floppy without a normal BPB disk signature that that the AIX boot floppies don't have. To get around this, you need to chainload something else that can then chainload a floppy with no signature. A copy of [bootgrub](https://q4.github.io/bootgrub.html), a FAT-based grub install in a floppy image, will do nicely.  To chainload an unsigned floppy from grub, you'll need to edit its normal floppy boot settings to:
 ```
 rootnoverify (fd0)
@@ -41,6 +44,7 @@ chainloader --force +1
 Since bootgrub is a FAT-based grub install, you can edit its `menu.lst` with DOS edit or similar to make the change permanently.
 
 Once you've gotten through the first stage install, you can use the initial hard drive bootloader's boot from floppy prompt to avoid having to do the two-stage chainload again.
+
 5. In the final state, when you've got a fully updated system, you'll want to actually boot from the hard disk. But booting the hard drive kernel from the hard drive bootloader with the dynamic disk overlay leaves the system in a bad state.
 
 It will init and use the geometry from the FDPT okay, but then right as the system finishes the boot, as it does an `iret` to activate the newly constructed `gdt` and `ldt`, you get an Invalid TSS error:
