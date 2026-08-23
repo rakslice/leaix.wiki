@@ -56,7 +56,7 @@ SYSTEM Mode Trap: trap type 0xa
 911-454 ... eflags=7286 ...
 ```
 
-The [CPU flags value](https://en.wikipedia.org/wiki/FLAGS_register) there indicates that the Nested Task flag (`0x4000`) is set, which it shouldn't be; AIX is the OS and its TSS wasn't initialized yet.  Obviously the Dynamic Disk Overlay was up to something, but it's served its purpose in delivering the FDPT information to the bootloader in real mode, which the bootloader has passed to the kernel, and now we just want the overlay gone until the next boot.
+The [CPU flags value](https://en.wikipedia.org/wiki/FLAGS_register) there indicates that the Nested Task flag (`0x4000`) is set, which it shouldn't be; AIX is the OS and its TSS wasn't initialized yet.  Obviously the Dynamic Disk Overlay was up to something, but it's served its purpose in delivering the FDPT information to the bootloader in real mode, which the bootloader has passed to the kernel, and letting the bootloader load the kernel via Int 13h, and now we just want the overlay gone until the next boot.
 
 This where a further added workaround in the customized IDE driver comes in:
 
