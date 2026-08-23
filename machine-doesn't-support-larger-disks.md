@@ -10,7 +10,7 @@ To recap the IDE disks situation generally, the legacy AT disk interfaces left a
 
 The common subset of these two limitations is 1024/16/63 == 503MiB, giving us the classic limit.
 
-This limitation is remedied by introducing extra layers that do transformations behind the scenes to make things work.
+This limitation is remedied by introducing extra layers that do transformations of the addresses behind the scenes to present a transformed geometry that makes things work.
 
 In a classic operating system like DOS it just always uses Int 13h, so if the BIOS can internally present a transformed geometry that gives >16 heads, backed by some other addressing representation that's larger in a different way, that's good enough for DOS.  The modern classic version of this is LBA (logical block addressing), where the BIOS presents a transformed geometry good for int13h backed by requests to the IDE interface directly that have a single absolute sector number address rather than CHS; where the disk supports it, you just need to set a flag in the request to indicate LBA addressing and then the meaning of all the address byte fields change.
 
