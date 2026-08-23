@@ -30,7 +30,7 @@ But what do you mean, specifically?
 
 ## Pieces to solve this:
 
-1. If you have BIOS hangs, not just limited disk size, you'll need to work around it somehow. Apply any BIOS updates that address the problem. Disable disk auto-detection and manually configure the disk with a reduced size.  And some drive-maker-specific versions of overlay software let you override the drive's reported size to work around BIOS problems.
+1. If you have BIOS hangs, not just limited disk size, you'll need to work around it somehow. Check for updates for your BIOS that address the problem. Disable disk auto-detection and manually configure the disk with a reduced size.  And some drive-maker-specific versions of overlay software let you override the drive's reported size to work around BIOS problems.
 
 2. To basically detect the larger drive and provide a suitable FDPT, use Dynamic Disk Overlay software.  The most common one is Ontrack Disk Manager. (IBM Disk Manager is a bespoke version of this.) Use the `/n` option for its "BIOS Standard Mode", so that it doesn't use a protective partition which would require the use of Int13h or its own drivers. We're just here for the FDPT and just enough Int 13h to boot, we're not here for the heavily Int 13h DOS and proprietary drivers feature sets of these software packages.  Create a small ~100mb dos partition and delete the proposed extended partition for the remainder, leaving the rest of the disk empty.
 
