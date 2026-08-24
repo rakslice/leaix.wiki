@@ -5,7 +5,7 @@ But what if you want to use an older PC that doesn't even support larger disks i
 ## Background:
 
 To recap the original PC IDE disks situation generally, the legacy AT disk interfaces left a bit of a problem situation:
-1. BIOS Interrupt 13h disk i/o API (used by DOS etc.) is limited to 1024 cylinders but supports >16 heads
+1. BIOS Interrupt 13h disk I/O API (used by DOS etc.) is limited to 1024 cylinders but supports >16 heads
 2. The classic CHS (cylinder/head/sector) addressing mode of the IDE interface itself used via I/O ports is limited to 16 heads but supports >1024 cylinders
 
 The common subset of these two limitations is 1024/16/63 ~= 503MiB (~528MB), giving us the classic limit.
