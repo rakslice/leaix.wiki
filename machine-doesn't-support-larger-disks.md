@@ -20,7 +20,7 @@ The BIOS presents a CHS geometry of the disk, notionally intended for use with I
 
 There are also IDE commands that the drive provides for querying its size parameters potentially including a CHS geometry (which may or may not match the drive's physical platters etc.)  This is what the BIOS uses for auto-detecting the size and geometry of the drive in the first place.  More modern operating systems which have IDE drivers that use the IDE interface directly and support LBA usually also use these same commands to query the drive details rather than using the information in the FDPT.
 
-The pre-EIDE stock IDE drivers in older OSes like AIX PS/2 are a sort of hybrid in this regard, in that they only use int 13h for booting, and have a driver that uses IDE directly, but they can't query the drive directly for its geometry information and depend on the information in the BIOS-provided FDPT in all cases.
+The pre-EIDE stock IDE drivers in older OSes like AIX PS/2 are a sort of hybrid in this regard, in that the OS only uses int 13h for booting, and then the driver loads and uses IDE directly, but it can't query the drive directly for its geometry information and so the OS depends on the information in the BIOS-provided FDPT in all cases.
 
 ## So your machine doesn't support large disks
 
