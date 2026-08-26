@@ -1,3 +1,5 @@
+([Moved.](https://codeberg.org/rakslice/leaix/wiki/AIX-PS-2-xhd) As of 2026/Aug/26 I'm moving this wiki to codeberg; the content here has been abandoned in place.)
+
 This is going to be a little terse but a lot better than nothing for posterity.
 
 ## What is xhd?
