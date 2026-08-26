@@ -1,3 +1,5 @@
+([Moved.](https://codeberg.org/rakslice/leaix/wiki/VirtualBox-and-RAM) As of 2026/Aug/26 I'm moving this wiki to codeberg; the content here has been abandoned in place.)
+
 ## VirtualBox and RAM (or: getting more than 16mb in AIX on non-PS/2 machines)
 
 Well, not just VirtualBox, but that's my motivation.
