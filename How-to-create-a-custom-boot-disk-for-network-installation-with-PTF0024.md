@@ -1,3 +1,5 @@
+([Moved.](https://codeberg.org/rakslice/leaix/wiki/How-to-create-a-custom-boot-disk-for-network-installation-with-PTF0024) As of 2026/Aug/26 I'm moving this wiki to codeberg; the content here has been abandoned in place.)
+
 ## Creating a boot disk set
 
 To do a network installation of AIX 1.3 you need a boot disk that has a kernel with the network driver you need; if that's not the stock kernel you need to make your own boot disk.
