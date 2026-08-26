@@ -1,3 +1,5 @@
+([Moved.](https://codeberg.org/rakslice/leaix/wiki/AIX-PS-2-minidisks-slices) As of 2026/Aug/26 I'm moving this wiki to codeberg; the content here has been abandoned in place.)
+
 AIX, like other unixes of this era, uses its own sub-partition slices for individual filesystems within a smaller number of PC-style MBR partitions; AIX calls the slices "minidisks".
 
 The record(s) with the details of the slices are called the vtoc (a generic term, which stands for Volume Table of Contents).
