@@ -1,3 +1,5 @@
+([Moved.](https://codeberg.org/rakslice/leaix/wiki/VirtualBox-and-disks) As of 2026/Aug/26 I'm moving this wiki to codeberg; the content here has been abandoned in place.)
+
 I generally run with the VirtualBox for AIX 1.3 with the machine type set to Other Other/Unknown; I'm not sure if that has any bearing on this.
 
 In general I accept the default of a maximum number of files/inodes of 10% of the number of blocks.
