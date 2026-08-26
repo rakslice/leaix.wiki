@@ -1,3 +1,5 @@
+([Moved.](https://codeberg.org/rakslice/leaix/wiki/AIX-Install-CD) As of 2026/Aug/26 I'm moving this wiki to codeberg; the content here has been abandoned in place.)
+
 (I now have a sort of canned process for bootstrapping this in a vm, see https://codeberg.org/rakslice/aix_run_automation)
 
 So i've got a quorum of things:
