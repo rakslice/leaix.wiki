@@ -1,3 +1,5 @@
+([Moved.](https://codeberg.org/rakslice/leaix/wiki/Netbooting) As of 2026/Aug/26 I'm moving this wiki to codeberg; the content here has been abandoned in place.)
+
 The [network installation support added in PTF0024](https://www.sun1.sunhelp.org/other-non-sun/old-UNIX-etc/AIX%201.3%20for%20PS2/AIX%201.3%20Docs/AIX_PTF0024_U436295.html#SPE-U400005) is not netbooting, it's just a 4-floppy based install that loads the rest of base and software disk set content from nfs, to install to a local hard drive.
 
 On the plus side this means you can configure TCP actually interactively and there's no esoteric network servers needed other than an nfs version 3 or earlier server. On the minus side the idea of a diskless workstation remains elusive.
