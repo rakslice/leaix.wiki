@@ -1,3 +1,5 @@
+([Moved.](https://codeberg.org/rakslice/leaix/wiki/Code-changes-for-larger-IDE-disks) As of 2026/Aug/26 I'm moving this wiki to codeberg; the content here has been abandoned in place.)
+
 So you have a machine or vm that supports larger disks and LBA, but the AIX PS/2 stock IDE driver has no idea what to make of this. Where might the disk CHS location handling be in it that would need to change to support larger disks?
 
 (Of course there's always the problem of what to do if your [[machine doesn't support larger disks]] in the first place.)
