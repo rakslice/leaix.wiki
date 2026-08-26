@@ -1,3 +1,5 @@
+([Moved.](https://codeberg.org/rakslice/leaix/wiki/investigation-of-hdintr%3A-null-pointer) As of 2026/Aug/26 I'm moving this wiki to codeberg; the content here has been abandoned in place.)
+
 ## The basics of the fault
 
 Sometimes, while doing I/O normally with the stock AIX PS/2 IDE driver, and in the absence of any other problem, the system outputs `hdintr: null pointer` to the console and stops dead, requiring a manual forced reset.
