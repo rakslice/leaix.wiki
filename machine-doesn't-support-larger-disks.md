@@ -1,3 +1,5 @@
+([Moved.](https://codeberg.org/rakslice/leaix/wiki/machine-doesn%27t-support-larger-disks) As of 2026/Aug/26 I'm moving this wiki to codeberg; the content here has been abandoned in place.)
+
 There's a page about modifying the stock AIX PS/2 IDE driver with [[Code changes for larger IDE disks]].
 
 But what if you want to use an older PC that doesn't even support larger disks in the first place?
